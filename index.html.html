@@ -1,0 +1,1084 @@
+<!DOCTYPE html>
+<html lang="sw" data-bs-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gregory, web developer wa Arusha</title>
+<meta name="description" content="Umelala, duka lako bado linapokea oda. Website nyepesi zinazoleta oda WhatsApp. Gregory, web developer, Arusha.">
+<meta name="theme-color" content="#062B36">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23062B36'/%3E%3Ccircle cx='19' cy='12' r='6' fill='%23FFC24B'/%3E%3Cpath d='M2 28 10 15h6l5 6 3-4 6 11z' fill='%23A5E9E1'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+
+<!-- Bootstrap 5.3.9 (CSS) -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+
+<!-- CSS yetu: lazima ikae CHINI ya Bootstrap ili ishinde -->
+<style>
+/* ---------- Fonts ---------- */
+@font-face{font-family:"Anybody";src:url("https://cdn.jsdelivr.net/npm/@fontsource-variable/anybody@5.3.1/files/anybody-latin-wdth-normal.woff2") format("woff2");font-weight:100 900;font-stretch:50% 150%;font-display:swap}
+@font-face{font-family:"Instrument Sans";src:url("https://cdn.jsdelivr.net/npm/@fontsource-variable/instrument-sans@5.3.1/files/instrument-sans-latin-wght-normal.woff2") format("woff2");font-weight:400 700;font-display:swap}
+
+/* ---------- Rangi zetu ---------- */
+:root{
+  --petrol:#062B36;      /* usiku wa mlima */
+  --petrol-2:#0C3F4D;
+  --glacier:#A5E9E1;     /* barafu ya Kibo */
+  --sun:#FFC24B;         /* jua */
+  --white:#F3FBFA;
+  --pad:clamp(20px,5vw,72px);
+  --ring-in:var(--petrol);   /* duara la focus (keyboard) */
+  --ring-out:var(--sun);
+
+  /* Mchana */
+  --paper:#DDF0ED;  --card:#fff;      --field:#fff;     --ink:var(--petrol);
+  --soft:#35606b;   --rule:#b9d3d0;   --answer:var(--petrol-2);
+  --warm:var(--sun);  --warm-ink:var(--petrol);
+  --cta:var(--petrol);  --cta-2:var(--petrol-2);  --cta-ink:var(--white);
+  --error:#8A1C13;
+}
+html[data-bs-theme=dark]{    /* Usiku (dark mode) */
+  --paper:#03202A;  --card:#0B3A47;   --field:#03202A;  --ink:var(--white);
+  --soft:#9CCBC9;   --rule:#1E5563;   --answer:#124C5B;
+  --warm:#0B3A47;     --warm-ink:var(--white);
+  --cta:var(--sun);     --cta-2:var(--white);     --cta-ink:var(--petrol);
+  --error:#FFB4A6;
+}
+
+/* ---------- Kuivalisha Bootstrap rangi zetu ----------
+   Bootstrap 5.3 hutumia variables zinazoanza na --bs-
+   Tunabadilisha variables hizo badala ya kupigana na CSS yake. */
+:root{
+  --bs-body-font-family:"Instrument Sans",system-ui,sans-serif;
+  --bs-body-font-size:1.0625rem;
+  --bs-body-line-height:1.6;
+  --bs-body-bg:var(--petrol);
+  --bs-body-color:var(--white);
+  --bs-border-radius:0;                 /* kona kali kila mahali */
+}
+html[data-bs-theme=dark]{--bs-body-bg:var(--petrol);--bs-body-color:var(--white)}
+.paper,.warm{                           /* sehemu zinazobadilika mchana na usiku */
+  --bs-body-bg:var(--field);
+  --bs-body-color:var(--ink);
+  --bs-border-color:var(--ink);
+  --bs-form-invalid-color:var(--error);
+  --bs-form-invalid-border-color:var(--error);
+  --bs-form-valid-border-color:var(--ink);
+  --ring-in:var(--field);
+  --ring-out:var(--ink);
+}
+.paper{background:var(--paper);color:var(--ink)}
+.warm{background:var(--warm);color:var(--warm-ink)}
+.container-fluid{--bs-gutter-x:calc(var(--pad)*2)}
+
+.btn{
+  --bs-btn-padding-x:24px;
+  --bs-btn-padding-y:12px;
+  --bs-btn-font-size:1.0625rem;
+  --bs-btn-font-weight:700;
+  --bs-btn-border-width:0px;
+  --bs-btn-focus-box-shadow:0 0 0 3px var(--ring-in),0 0 0 6px var(--ring-out);
+}
+.btn-primary{
+  --bs-btn-color:var(--petrol);        --bs-btn-bg:var(--sun);
+  --bs-btn-hover-color:var(--petrol);  --bs-btn-hover-bg:var(--white);
+  --bs-btn-active-color:var(--petrol); --bs-btn-active-bg:var(--white);
+}
+.btn-dark{
+  --bs-btn-color:var(--cta-ink);         --bs-btn-bg:var(--cta);
+  --bs-btn-hover-color:var(--cta-ink);   --bs-btn-hover-bg:var(--cta-2);
+  --bs-btn-active-color:var(--cta-ink);  --bs-btn-active-bg:var(--cta-2);
+}
+.btn-outline-light{
+  --bs-btn-padding-y:10.5px;           --bs-btn-border-width:1.5px;
+  --bs-btn-color:var(--white);         --bs-btn-border-color:var(--white);
+  --bs-btn-hover-color:var(--petrol);  --bs-btn-hover-bg:var(--white);  --bs-btn-hover-border-color:var(--white);
+  --bs-btn-active-color:var(--petrol); --bs-btn-active-bg:var(--white); --bs-btn-active-border-color:var(--white);
+}
+.btn-outline-dark{
+  --bs-btn-padding-y:10px;             --bs-btn-border-width:2px;
+  --bs-btn-color:var(--ink);           --bs-btn-border-color:var(--ink);
+  --bs-btn-hover-color:var(--ink);     --bs-btn-hover-bg:transparent;   --bs-btn-hover-border-color:var(--ink);
+  --bs-btn-active-color:var(--field);  --bs-btn-active-bg:var(--ink);   --bs-btn-active-border-color:var(--ink);
+}
+@media (hover:hover){.btn-outline-dark{--bs-btn-hover-color:var(--field);--bs-btn-hover-bg:var(--ink)}}
+
+.navbar{transition:transform .3s,background-color .3s,padding .3s}
+.navbar[data-bs-theme=dark]{
+  --bs-navbar-padding-y:20px;
+  --bs-navbar-color:var(--white);
+  --bs-navbar-hover-color:var(--white);
+  --bs-navbar-active-color:var(--sun);
+  --bs-navbar-nav-link-padding-x:15px;
+  --bs-navbar-brand-font-size:1.1rem;
+  --bs-navbar-brand-color:var(--white);
+  --bs-navbar-brand-hover-color:var(--white);
+}
+.navbar.solid{--bs-navbar-padding-y:10px}
+.navbar.solid,.navbar:has(.show),.navbar:has(.collapsing){background:var(--petrol)}
+.navbar.away{transform:translateY(-101%)}             /* inajificha ukishuka, inarudi ukipanda */
+.navbar:has(:focus-visible){transform:none}
+.navbar-brand{font-family:"Anybody",sans-serif;font-stretch:145%;font-weight:800}
+.navbar .nav-link:hover{text-decoration:underline;text-underline-offset:6px}
+.navbar .btn{--bs-btn-padding-x:14px;--bs-btn-padding-y:8px;--bs-btn-font-weight:400}
+.navbar-toggler{width:48px;height:44px;padding:0;border:1.5px solid var(--white)}
+.navbar[data-bs-theme=dark] .navbar-toggler-icon{--bs-navbar-toggler-icon-bg:url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='%23F3FBFA' stroke-width='2.4' d='M4 9h22M4 15h22M4 21h22'/%3e%3c/svg%3e")}
+
+.nav-tabs{
+  --bs-nav-link-padding-x:22px;
+  --bs-nav-link-padding-y:10px;
+  --bs-nav-link-color:var(--ink);
+  --bs-nav-link-hover-color:var(--ink);
+  --bs-nav-tabs-border-width:3px;
+  --bs-nav-tabs-border-color:var(--ink);
+  --bs-nav-tabs-link-hover-border-color:transparent transparent var(--ink);
+  --bs-nav-tabs-link-active-color:var(--card);
+  --bs-nav-tabs-link-active-bg:var(--ink);
+  --bs-nav-tabs-link-active-border-color:var(--ink);
+}
+.nav-tabs .nav-link{font-family:"Anybody",sans-serif;font-stretch:115%;font-weight:700;white-space:nowrap}
+
+.form-label{font-weight:600}
+.form-control,.form-select{padding:10px 14px;min-height:50px;font-size:1.0625rem;border-width:2px}
+.form-select{padding-right:2.5rem}
+.form-control:focus,.form-select:focus{border-color:var(--ink)}
+.was-validated .form-control:valid{background-image:none}
+.invalid-feedback{font-size:1rem;font-weight:600}
+
+.form-range{height:32px;cursor:pointer}
+.form-range::-webkit-slider-runnable-track{height:3px;background:var(--bs-body-color);border-radius:0}
+.form-range::-moz-range-track{height:3px;background:var(--bs-body-color);border-radius:0}
+.form-range::-webkit-slider-thumb,.form-range::-webkit-slider-thumb:active{width:26px;height:26px;margin-top:-12px;border-radius:50%;background:var(--sun);border:3px solid var(--petrol)}
+.form-range::-moz-range-thumb,.form-range::-moz-range-thumb:active{width:22px;height:22px;border-radius:50%;background:var(--sun);border:3px solid var(--petrol)}
+.form-range:focus::-webkit-slider-thumb{box-shadow:none}
+.form-range:focus::-moz-range-thumb{box-shadow:none}
+.form-range:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 4px var(--ring-out)}
+.form-range:focus-visible::-moz-range-thumb{box-shadow:0 0 0 4px var(--ring-out)}
+
+.modal{--bs-modal-bg:var(--petrol);--bs-modal-color:var(--white);--bs-modal-border-width:0;--bs-modal-border-radius:0;--ring-in:var(--petrol);--ring-out:var(--sun)}
+.modal-backdrop{--bs-backdrop-bg:#021218;--bs-backdrop-opacity:.82}
+.btn-close{--bs-btn-close-bg:url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath stroke='%23F3FBFA' stroke-width='2' d='m2 2 12 12M14 2 2 14'/%3e%3c/svg%3e");--bs-btn-close-filter:none;filter:none;position:absolute;right:14px;top:14px;z-index:2;padding:14px;border-radius:0;opacity:1;background-color:var(--petrol)}
+
+.navbar-toggler:focus,.btn-close:focus{box-shadow:none}
+.nav-link:focus-visible,.navbar-toggler:focus-visible,.btn-close:focus-visible,.form-control:focus-visible,.form-select:focus-visible,
+.was-validated .form-control:invalid:focus,.was-validated .form-control:valid:focus{outline:0;box-shadow:0 0 0 3px var(--ring-in),0 0 0 6px var(--ring-out)}
+.nav-tabs .nav-link:focus-visible{position:relative;z-index:1}
+:focus-visible{outline:3px solid var(--ring-out);outline-offset:3px}
+
+/* ---------- Maandishi na mpangilio ---------- */
+body{-webkit-font-smoothing:antialiased}
+a{color:inherit}
+h1,h2,h3{margin:0;font-family:"Anybody","Arial Black",sans-serif;font-stretch:135%;font-weight:700;line-height:1.08;letter-spacing:-.015em;text-wrap:balance}
+h2{font-size:clamp(1.65rem,4vw,3.1rem)}
+h3{font-size:1.25rem;font-stretch:120%}
+.section{padding-block:clamp(64px,10vw,130px)}
+.intro{max-width:58ch}
+.ico{width:1.15em;height:1.15em;fill:currentColor;vertical-align:-.17em;flex:none}
+.skip:focus{position:fixed;left:12px;top:12px;z-index:1080;background:var(--sun);color:var(--petrol);padding:10px 16px}
+
+/* Vitu vinajitokeza taratibu unaposhuka (browser isiyoweza inavionyesha tu) */
+@media (prefers-reduced-motion:no-preference){@supports (animation-timeline:view()){
+  .rise{animation:rise both linear;animation-timeline:view();animation-range:entry 0% entry 55%}
+  @keyframes rise{from{opacity:0;transform:translateY(46px)}}
+}}
+
+/* Mstari wa jua juu ya ukurasa: unaonyesha umefika wapi */
+.sunline{position:fixed;inset:0 0 auto;z-index:1040;height:3px;pointer-events:none;background:rgba(6,43,54,.35)}
+.sunline::before{content:"";position:absolute;inset:0;background:var(--sun);transform-origin:0 50%;transform:scaleX(var(--p,0))}
+.sunline::after{content:"";position:absolute;top:-4px;left:calc(var(--p,0)*100%);width:11px;height:11px;margin-left:-6px;border-radius:50%;background:var(--sun);box-shadow:0 0 0 2px var(--petrol);opacity:calc(var(--p,0)*60)}
+
+/* WhatsApp inayoelea */
+.float{position:fixed;right:clamp(14px,2.4vw,32px);bottom:clamp(14px,2.4vw,32px);z-index:1020;width:58px;height:58px;display:grid;place-items:center;border-radius:50%;background:#12823F;color:#fff;font-size:1.6rem;box-shadow:0 6px 20px rgba(2,18,24,.35);visibility:hidden;opacity:0;transform:translateY(14px);transition:opacity .25s,transform .25s,visibility .25s}
+.float.on{visibility:visible;opacity:1;transform:none}
+.float:hover{background:#0C6630;color:#fff}
+
+/* Duara la jua linalofuata mouse (kompyuta tu) */
+.cursor{position:fixed;left:0;top:0;z-index:2000;pointer-events:none;transition:transform .14s ease-out,opacity .2s}
+.cursor::before{content:"";position:absolute;left:-17px;top:-17px;width:34px;height:34px;border-radius:50%;border:2px solid var(--sun);box-shadow:0 0 0 1px rgba(6,43,54,.45),inset 0 0 0 1px rgba(6,43,54,.45);transition:transform .2s}
+.cursor.big::before{transform:scale(1.5)}
+
+/* ---------- Mwanzo: mlima na jua ---------- */
+.hero{position:relative;height:100vh;height:100svh;min-height:660px;max-height:1050px;padding-top:84px;overflow:hidden}
+#scene{position:absolute;inset:0;width:100%;height:100%}
+.hero .btn-dark{--bs-btn-color:var(--white);--bs-btn-bg:rgba(6,43,54,.92);--bs-btn-padding-y:10.5px;--bs-btn-border-width:1.5px;--bs-btn-border-color:rgba(165,233,225,.4);
+  --bs-btn-hover-color:var(--white);--bs-btn-hover-bg:var(--petrol-2);--bs-btn-hover-border-color:var(--glacier);--bs-btn-active-color:var(--white);--bs-btn-active-bg:var(--petrol-2)}
+.pitch{max-width:1000px;margin-left:0;padding-top:clamp(12px,5vh,64px)}
+.pitch h1{font-size:clamp(1.62rem,3.75vw,3.7rem)}
+.pitch p{max-width:46ch;margin:20px 0 0;font-size:clamp(1.05rem,1.5vw,1.2rem)}
+.clock{background:var(--petrol);padding-block:16px 20px}
+.clock output{font-family:"Anybody",sans-serif;font-stretch:150%;font-weight:700;font-size:1.7rem;font-variant-numeric:tabular-nums;min-width:4.6em}
+.clock .form-label{font-size:.95rem;font-weight:400;color:var(--glacier)}
+
+/* ---------- Reel ya 3D (hii ni yetu, Bootstrap haina) ---------- */
+.reel{height:560vh;position:relative}
+.stage{position:sticky;top:0;height:100vh;height:100svh;min-height:520px;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);column-gap:clamp(20px,4vw,64px);padding-inline:var(--pad)}
+.names,.wheel{position:relative;perspective:1300px;height:100%}
+.names ol{list-style:none;margin:0;padding:0;position:absolute;inset:0;transform-style:preserve-3d}
+.names li{position:absolute;left:0;right:0;top:50%;height:0;backface-visibility:hidden}
+.names button{position:absolute;left:0;top:0;transform:translateY(-50%);background:none;border:0;color:inherit;padding:8px 0;text-align:left;white-space:nowrap;font-family:"Anybody",sans-serif;font-stretch:135%;font-weight:700;letter-spacing:-.015em;line-height:1.02;font-size:clamp(1.8rem,3.5vw,3.5rem)}
+.ring{position:absolute;inset:0;transform-style:preserve-3d}
+.cover{position:absolute;left:0;right:0;top:50%;max-width:96vh;margin-left:auto;aspect-ratio:8/5;backface-visibility:hidden;overflow:hidden;will-change:transform}
+.cover svg,.cover img,.art svg,.art img{display:block;width:100%;height:100%;object-fit:cover}
+.cover::after{content:"";position:absolute;inset:0;background:var(--petrol);opacity:var(--dim,0)}
+.about{position:absolute;left:var(--pad);bottom:clamp(24px,6vh,64px);width:min(40ch,38vw);min-height:148px}
+
+/* ---------- Miradi yote: orodha, filter na dirisha la maelezo ---------- */
+.filters .btn{--bs-btn-padding-x:16px;--bs-btn-padding-y:7px;--bs-btn-font-weight:600}
+.filters small{opacity:.75;font-weight:400;margin-left:4px}
+.rows li{border-top:1px solid rgba(165,233,225,.28)}
+.rows{border-bottom:1px solid rgba(165,233,225,.28)}
+.rowbtn{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1.1fr) minmax(0,1fr) 24px;gap:4px 24px;align-items:center;width:100%;min-height:72px;padding:16px 0;background:none;border:0;color:inherit;text-align:left;transition:background-color .2s,padding .2s}
+.rowbtn .t{font-family:"Anybody",sans-serif;font-stretch:125%;font-weight:700;font-size:clamp(1.15rem,1.9vw,1.6rem);line-height:1.15}
+.rowbtn .s{color:var(--glacier)}
+.rowbtn .plus{font-size:1.7rem;line-height:1;color:var(--sun);text-align:right}
+@media (hover:hover){.rowbtn:hover{background:var(--petrol-2);padding-inline:20px}}
+.art{height:100%;min-height:220px}
+
+/* ---------- Demo ---------- */
+.bench{background:var(--card)}
+.tab-pane>p{margin:10px 0 28px;max-width:52ch}
+.total{font-family:"Anybody",sans-serif;font-stretch:125%;font-weight:800;font-size:clamp(1.6rem,3.4vw,2.5rem);line-height:1.1;font-variant-numeric:tabular-nums}
+.item{border-bottom:1px solid var(--rule)}
+.item small{display:block;font-size:.95rem;color:var(--soft)}
+.item b{min-width:1.6em;text-align:center;font-variant-numeric:tabular-nums}
+.btn-step{flex:none;width:44px;height:44px;padding:0;font-size:1.3rem;line-height:1;font-weight:400}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.days button{min-height:58px;border:2px solid var(--ink);background:var(--card);color:inherit;font-weight:700;padding:0}
+.days .taken{background:repeating-linear-gradient(135deg,var(--rule) 0 5px,var(--card) 5px 10px);border-color:var(--soft)}
+.days .mine{background:var(--sun);color:var(--petrol)}
+.days .clash{background:#B3261E;color:#fff;border-color:#B3261E}
+.result{background:var(--answer);color:var(--white)}
+.result h3{font-family:inherit;font-stretch:100%;font-size:1rem;font-weight:600;letter-spacing:0;line-height:1.5;color:var(--glacier)}
+.bubble{background:#D9FDD3;color:#10261c;padding:16px 18px;border-radius:2px 16px 16px 16px;white-space:pre-line;overflow-wrap:anywhere}
+.bubble.sys{background:var(--white);color:var(--petrol);border-radius:0}
+.bubble.bad{background:#FFE1DD;color:#6d120c}
+
+/* ---------- Huduma na maoni ---------- */
+.who dt{font-family:"Anybody",sans-serif;font-stretch:120%;font-weight:700;font-size:1.25rem;line-height:1.25;color:var(--sun)}
+.who dd{margin:6px 0 0;max-width:46ch}
+.said blockquote{margin:0;max-width:24em;font-family:"Anybody",sans-serif;font-stretch:115%;font-weight:600;font-size:clamp(1.35rem,2.7vw,2.2rem);line-height:1.28;text-wrap:pretty}
+.said figcaption{margin-top:24px;color:var(--glacier)}
+.said .carousel-indicators{position:static;justify-content:flex-start;margin:28px 0 0}
+.said .carousel-indicators button{width:34px;height:4px;background-color:var(--sun);border-block-width:14px}
+
+/* ---------- Kuhusu mimi: picha inasimama nyuma ya mlima unaoanza sehemu ya mawasiliano ---------- */
+.me{position:relative;overflow:clip;padding-top:clamp(64px,10vw,130px)}
+.words p{max-width:54ch}
+.words{padding-bottom:clamp(150px,17vw,230px)}
+.stats strong{display:block;font-family:"Anybody",sans-serif;font-stretch:125%;font-weight:800;font-size:clamp(1.5rem,3.4vw,2.7rem);line-height:1.1}
+.stats span{display:block;font-size:.95rem;line-height:1.35}
+.face{display:block;width:100%;height:auto;min-height:100%;aspect-ratio:4/5;object-fit:cover;object-position:56% 20%;background:#C9A867}
+.ridge{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:clamp(120px,15vw,200px);pointer-events:none}
+
+/* ---------- Mawasiliano na ramani ---------- */
+.warm p{max-width:44ch}
+.reach a,.reach span{display:inline-flex;align-items:center;gap:12px;min-height:44px}
+.map{position:relative;aspect-ratio:700/440}
+.map svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.pin{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;padding:0;border:0;background:none;color:inherit;font-weight:700}
+.pin::before{content:"";position:absolute;z-index:1;left:50%;top:50%;width:16px;height:16px;margin:-8px;border-radius:50%;background:var(--warm-ink);box-shadow:0 0 0 4px var(--warm);transition:transform .2s}
+.pin[aria-pressed=true]::before{transform:scale(1.35);background:var(--warm);box-shadow:0 0 0 4px var(--warm-ink)}
+.pin span{position:absolute;left:50%;transform:translateX(-50%);padding:0 6px;background:var(--warm);white-space:nowrap;line-height:1.3}
+.pin .up{bottom:37px}.pin .down{top:38px}
+.pin:hover span{text-decoration:underline;text-underline-offset:4px}
+
+/* ---------- Simu na tablet: chini ya "lg" ya Bootstrap (992px) ---------- */
+@media (max-width:991.98px){
+  .navbar-collapse{position:absolute;z-index:3;top:100%;left:0;right:0;padding:4px var(--pad) 16px;background:var(--petrol)}
+  .navbar-collapse .nav-link{padding-block:11px;font-size:1.2rem}
+  .hero .btn{--bs-btn-padding-x:12px;--bs-btn-font-size:.96rem}
+  .clock output{font-size:1.25rem}
+  .rowbtn{grid-template-columns:minmax(0,1fr) 24px}
+  .rowbtn .plus{grid-area:1/2/3/3}
+  .rowbtn .s{display:none}
+  .art{height:min(38vh,280px);min-height:0}
+  .words{padding-bottom:0}
+}
+@media (max-width:767.98px){
+  .nav-tabs{--bs-nav-link-padding-x:2px}
+  .nav-tabs .nav-link{font-stretch:75%;font-size:1rem}
+  .pin span{font-size:.9rem;padding:0 3px}
+  .pin::before{width:13px;height:13px;margin:-6.5px}
+  .pin .up{bottom:34px}.pin .down{top:35px}
+}
+@media (max-width:991.98px) and (orientation:portrait){   /* reel: picha juu, maneno chini */
+  .stage{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) 64px auto;padding-bottom:22px}
+  .wheel{grid-row:1;overflow:hidden}      /* picha ya jirani isifunike jina */
+  .names{grid-row:2}
+  .names button{font-size:clamp(1.45rem,6.6vw,2.6rem)}
+  .about{grid-row:3;position:static;width:auto}
+  .about .btn{--bs-btn-padding-x:16px}
+}
+@media (max-width:359.98px) and (orientation:portrait){.about{min-height:176px}}
+@media (max-height:519.98px) and (orientation:landscape){ /* simu iliyolazwa */
+  .stage{min-height:0}
+  .names{height:46%}
+  .names button{font-size:1.5rem}
+  .about{bottom:12px;min-height:0;font-size:.95rem;line-height:1.45}
+  .about p{margin-bottom:10px}
+  .about .btn{--bs-btn-padding-x:14px;--bs-btn-padding-y:7px;--bs-btn-font-size:1rem}
+}
+</style>
+</head>
+<body>
+<a class="skip visually-hidden-focusable" href="#kazi" data-en="Skip to work">Nenda kwenye kazi</a>
+<!-- Bootstrap Icons -->
+<svg hidden>
+  <symbol id="i-wa" viewBox="0 0 16 16"><path d="M13.601 2.326A7.85 7.85 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.9 7.9 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.9 7.9 0 0 0 13.6 2.326zM7.994 14.521a6.6 6.6 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.56 6.56 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592m3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.73.73 0 0 0-.529.247c-.182.198-.691.677-.691 1.654s.71 1.916.81 2.049c.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232"/></symbol>
+  <symbol id="i-fb" viewBox="0 0 16 16"><path d="M16 8.049c0-4.446-3.582-8.05-8-8.05C3.58 0-.002 3.603-.002 8.05c0 4.017 2.926 7.347 6.75 7.951v-5.625h-2.03V8.05H6.75V6.275c0-2.017 1.195-3.131 3.022-3.131.876 0 1.791.157 1.791.157v1.98h-1.009c-.993 0-1.303.621-1.303 1.258v1.51h2.218l-.354 2.326H9.25V16c3.824-.604 6.75-3.934 6.75-7.951"/></symbol>
+  <symbol id="i-ig" viewBox="0 0 16 16"><path d="M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.9 3.9 0 0 0-1.417.923A3.9 3.9 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.7.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04.852.174 1.433.372 1.942.205.526.478.972.923 1.417.444.445.89.719 1.416.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372a3.9 3.9 0 0 0 1.416-.923c.445-.445.718-.891.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.9 3.9 0 0 0-.923-1.417A3.9 3.9 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.998 0zm-.717 1.442h.718c2.136 0 2.389.007 3.232.046.78.035 1.204.166 1.486.275.373.145.64.319.92.599s.453.546.598.92c.11.281.24.705.275 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.5 2.5 0 0 1-.599.919c-.28.28-.546.453-.92.598-.28.11-.704.24-1.485.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.233-.047c-.78-.036-1.203-.166-1.485-.276a2.5 2.5 0 0 1-.92-.598 2.5 2.5 0 0 1-.6-.92c-.109-.281-.24-.705-.275-1.485-.038-.843-.046-1.096-.046-3.233s.008-2.388.046-3.231c.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92s.546-.453.92-.598c.282-.11.705-.24 1.485-.276.738-.034 1.024-.044 2.515-.045zm4.988 1.328a.96.96 0 1 0 0 1.92.96.96 0 0 0 0-1.92m-4.27 1.122a4.109 4.109 0 1 0 0 8.217 4.109 4.109 0 0 0 0-8.217m0 1.441a2.667 2.667 0 1 1 0 5.334 2.667 2.667 0 0 1 0-5.334"/></symbol>
+  <symbol id="i-tt" viewBox="0 0 16 16"><path d="M9 0h1.98c.144.715.54 1.617 1.235 2.512C12.895 3.389 13.797 4 15 4v2c-1.753 0-3.07-.814-4-1.829V11a5 5 0 1 1-5-5v2a3 3 0 1 0 3 3z"/></symbol>
+  <symbol id="i-geo" viewBox="0 0 16 16"><path d="M12.166 8.94c-.524 1.062-1.234 2.12-1.96 3.07A32 32 0 0 1 8 14.58a32 32 0 0 1-2.206-2.57c-.726-.95-1.436-2.008-1.96-3.07C3.304 7.867 3 6.862 3 6a5 5 0 0 1 10 0c0 .862-.305 1.867-.834 2.94M8 16s6-5.686 6-10A6 6 0 0 0 2 6c0 4.314 6 10 6 10"/><path d="M8 8a2 2 0 1 1 0-4 2 2 0 0 1 0 4m0 1a3 3 0 1 0 0-6 3 3 0 0 0 0 6"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 16 16"><path d="M0 4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2zm2-1a1 1 0 0 0-1 1v.217l7 4.2 7-4.2V4a1 1 0 0 0-1-1zm13 2.383-4.708 2.825L15 11.105zm-.034 6.876-5.64-3.471L8 9.583l-1.326-.795-5.64 3.47A1 1 0 0 0 2 13h12a1 1 0 0 0 .966-.741M1 11.105l4.708-2.897L1 5.383z"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 16 16"><path d="M6 .278a.77.77 0 0 1 .08.858 7.2 7.2 0 0 0-.878 3.46c0 4.021 3.278 7.277 7.318 7.277q.792-.001 1.533-.16a.79.79 0 0 1 .81.316.73.73 0 0 1-.031.893A8.35 8.35 0 0 1 8.344 16C3.734 16 0 12.286 0 7.71 0 4.266 2.114 1.312 5.124.06A.75.75 0 0 1 6 .278M4.858 1.311A7.27 7.27 0 0 0 1.025 7.71c0 4.02 3.279 7.276 7.319 7.276a7.32 7.32 0 0 0 5.205-2.162q-.506.063-1.029.063c-4.61 0-8.343-3.714-8.343-8.29 0-1.167.242-2.278.681-3.286"/><path d="M10.794 3.148a.217.217 0 0 1 .412 0l.387 1.162c.173.518.579.924 1.097 1.097l1.162.387a.217.217 0 0 1 0 .412l-1.162.387a1.73 1.73 0 0 0-1.097 1.097l-.387 1.162a.217.217 0 0 1-.412 0l-.387-1.162A1.73 1.73 0 0 0 9.31 6.593l-1.162-.387a.217.217 0 0 1 0-.412l1.162-.387a1.73 1.73 0 0 0 1.097-1.097zM13.863.099a.145.145 0 0 1 .274 0l.258.774c.115.346.386.617.732.732l.774.258a.145.145 0 0 1 0 .274l-.774.258a1.16 1.16 0 0 0-.732.732l-.258.774a.145.145 0 0 1-.274 0l-.258-.774a1.16 1.16 0 0 0-.732-.732l-.774-.258a.145.145 0 0 1 0-.274l.774-.258c.346-.115.617-.386.732-.732z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 16 16"><path d="M8 11a3 3 0 1 1 0-6 3 3 0 0 1 0 6m0 1a4 4 0 1 0 0-8 4 4 0 0 0 0 8M8 0a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 0m0 13a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 13m8-5a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2a.5.5 0 0 1 .5.5M3 8a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2A.5.5 0 0 1 3 8m10.657-5.657a.5.5 0 0 1 0 .707l-1.414 1.415a.5.5 0 1 1-.707-.708l1.414-1.414a.5.5 0 0 1 .707 0m-9.193 9.193a.5.5 0 0 1 0 .707L3.05 13.657a.5.5 0 0 1-.707-.707l1.414-1.414a.5.5 0 0 1 .707 0m9.193 2.121a.5.5 0 0 1-.707 0l-1.414-1.414a.5.5 0 0 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .707M4.464 4.465a.5.5 0 0 1-.707 0L2.343 3.05a.5.5 0 1 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .708"/></symbol>
+</svg>
+<div class="sunline" id="sunline" aria-hidden="true"></div>
+<div class="cursor" id="cursor" aria-hidden="true" hidden></div>
+
+<!-- ==================== MENYU (Bootstrap: Navbar + Collapse) ==================== -->
+<nav class="navbar navbar-expand-lg fixed-top" data-bs-theme="dark" aria-label="Menyu kuu" data-en-label="Main menu">
+  <div class="container-fluid">
+    <a class="navbar-brand me-auto" href="#">Gregory</a>
+    <button class="btn btn-outline-light order-lg-last ms-lg-3" id="lang" type="button" lang="en">English</button>
+    <button class="navbar-toggler ms-2" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Menyu" data-en-label="Menu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse flex-grow-0" id="menu">
+      <ul class="navbar-nav">
+        <li class="nav-item"><a class="nav-link" href="#kazi" data-en="Work">Kazi</a></li>
+        <li class="nav-item"><a class="nav-link" href="#huduma" data-en="Services">Huduma</a></li>
+        <li class="nav-item" id="maoniLink" hidden><a class="nav-link" href="#maoni" data-en="Reviews">Maoni</a></li>
+        <li class="nav-item"><a class="nav-link" href="#mimi" data-en="About me">Kuhusu mimi</a></li>
+        <li class="nav-item"><a class="nav-link" href="#wasiliana" data-en="Contact">Wasiliana</a></li>
+        <li class="nav-item"><button class="nav-link" id="theme" type="button"><svg class="ico" aria-hidden="true"><use id="themeIcon" href="#i-moon"/></svg> <span id="themeText">Usiku</span></button></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- ==================== MWANZO ==================== -->
+<header class="hero d-flex flex-column">
+  <canvas id="scene" aria-hidden="true"></canvas>
+  <div class="container-fluid pitch position-relative">
+    <h1 id="head">Umelala. Duka lako bado linapokea oda.</h1>
+    <p data-en="You built your business with your own sweat. I’m Gregory, from Arusha. I’ll build it a home online that opens fast and never closes.">Umeijenga biashara yako kwa jasho. Mimi ni Gregory, wa Arusha. Nitaijengea nyumba mtandaoni, inayofunguka haraka na isiyofungwa usiku.</p>
+    <div class="d-flex flex-wrap gap-2 mt-4">
+      <a class="btn btn-primary" href="https://wa.me/255749361456" data-en="Message me on WhatsApp">Niandikie WhatsApp</a>
+      <a class="btn btn-dark" href="#jaribu" data-en="Try my work">Jaribu kazi zangu</a>
+    </div>
+  </div>
+  <div class="clock position-relative mt-auto">
+    <div class="container-fluid">
+      <div class="row gx-3 gx-lg-4 align-items-center">
+        <div class="col-auto"><output id="time" for="hour">--:--</output></div>
+        <div class="col">
+          <label class="form-label mb-0" for="hour" data-en="Arusha time. Drag the sun and watch your day pass.">Saa ya Arusha. Buruta jua, uone siku yako ikipita.</label>
+          <input class="form-range d-block" id="hour" type="range" min="0" max="1439" step="1" value="1080">
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+<div id="kazi">
+<!-- ==================== KAZI 1: REEL YA 3D ==================== -->
+<section class="reel" id="reel" aria-labelledby="reelTitle">
+  <h2 class="visually-hidden" id="reelTitle" data-en="My work">Kazi zangu</h2>
+  <div class="stage">
+    <div class="names"><ol id="names"></ol></div>
+    <div class="wheel" aria-hidden="true"><div class="ring" id="ring"></div></div>
+    <div class="about" id="about">
+      <p id="aboutText"></p>
+      <div class="d-flex flex-wrap gap-2">
+        <a class="btn btn-primary" id="aboutBtn" href="#jaribu" data-en="Try the demo">Jaribu demo</a>
+        <button class="btn btn-outline-light" id="aboutMore" type="button" data-en="Details">Maelezo</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== KAZI 2: MIRADI YOTE + FILTER ==================== -->
+<section class="section" id="miradi">
+  <div class="container-fluid">
+    <div class="d-lg-flex justify-content-between align-items-end gap-5">
+      <div>
+        <h2 data-en="All projects">Miradi yote</h2>
+        <p class="intro mt-3 mb-0" data-en="I designed and built these myself. Press one to look inside.">Nimeibuni na kuijenga mwenyewe. Bonyeza mmoja uone ndani yake.</p>
+      </div>
+      <div class="filters d-flex flex-wrap gap-2 mt-4 mt-lg-0" id="filters" role="group" aria-label="Chuja miradi" data-en-label="Filter projects">
+        <button class="btn btn-outline-light active" type="button" data-cat="" aria-pressed="true"><span data-en="All">Zote</span><small></small></button>
+        <button class="btn btn-outline-light" type="button" data-cat="duka" aria-pressed="false"><span data-en="Shops">Maduka</span><small></small></button>
+        <button class="btn btn-outline-light" type="button" data-cat="utalii" aria-pressed="false"><span data-en="Tourism">Utalii</span><small></small></button>
+        <button class="btn btn-outline-light" type="button" data-cat="mfumo" aria-pressed="false"><span data-en="Systems and tools">Mifumo na zana</span><small></small></button>
+      </div>
+    </div>
+    <ul class="rows list-unstyled mt-5 mb-0" id="rows"></ul>
+  </div>
+</section>
+
+<!-- ==================== KAZI 3: DEMO ==================== -->
+<section class="paper section" id="jaribu">
+  <div class="container-fluid">
+    <h2 data-en="This is how an order arrives.">Hivi ndivyo oda inavyoingia.</h2>
+    <p class="intro mt-3 mb-0" data-en="Pretend you are the customer. Choose something, then read the message. That is what reaches you in the shop, on the road, or at home with your family. These are small versions of systems I have built; prices and dates are samples.">Jifanye wewe ndiye mteja. Chagua kitu, kisha soma ujumbe. Huo ndio unaokufikia ukiwa dukani, safarini, au nyumbani na familia. Haya ni matoleo madogo ya mifumo niliyojenga; bei na tarehe ni za mfano.</p>
+
+    <!-- Bootstrap: Tabs -->
+    <ul class="nav nav-tabs flex-nowrap mt-4 pt-3" id="tabs" role="tablist">
+      <li class="nav-item flex-fill flex-md-grow-0" role="presentation"><button class="nav-link w-100 active" id="t0" type="button" role="tab" data-bs-toggle="tab" data-bs-target="#p0" aria-controls="p0" aria-selected="true">Asili Market</button></li>
+      <li class="nav-item flex-fill flex-md-grow-0" role="presentation"><button class="nav-link w-100" id="t1" type="button" role="tab" data-bs-toggle="tab" data-bs-target="#p1" aria-controls="p1" aria-selected="false">Ghala Mchele</button></li>
+      <li class="nav-item flex-fill flex-md-grow-0" role="presentation"><button class="nav-link w-100" id="t2" type="button" role="tab" data-bs-toggle="tab" data-bs-target="#p2" aria-controls="p2" aria-selected="false">Karibu Hotel</button></li>
+    </ul>
+
+    <!-- Bootstrap: Grid (safu 7 + 5 = 12) -->
+    <div class="row g-0 bench">
+      <div class="col-lg-7 p-4 p-lg-5 tab-content">
+        <div class="tab-pane active" id="p0" role="tabpanel" aria-labelledby="t0">
+          <h3 data-en="Online grocery shop">Duka la vyakula mtandaoni</h3>
+          <p data-en="Customers fill a cart and check out through WhatsApp.">Mteja anajaza kikapu, kisha anamalizia oda kupitia WhatsApp.</p>
+          <div id="cart"></div>
+        </div>
+        <div class="tab-pane" id="p1" role="tabpanel" aria-labelledby="t1">
+          <h3 data-en="Rice wholesaler">Muuzaji wa mchele wa jumla</h3>
+          <p data-en="The price updates as the customer picks a weight.">Bei inabadilika papo hapo mteja anapochagua uzito.</p>
+          <div class="mb-4">
+            <label class="form-label" for="rice" data-en="Type of rice">Aina ya mchele</label>
+            <select class="form-select" id="rice"><option value="3200">Kyela</option><option value="2900">Mbeya</option><option value="2600">Morogoro</option></select>
+          </div>
+          <div class="mb-4">
+            <div class="d-flex justify-content-between fw-semibold">
+              <label class="form-label mb-0" for="kg" data-en="Weight">Uzito</label><output id="kgOut" for="kg"></output>
+            </div>
+            <input class="form-range" id="kg" type="range" min="25" max="1000" step="25" value="100">
+          </div>
+          <div class="total" id="riceTotal"></div>
+        </div>
+        <div class="tab-pane" id="p2" role="tabpanel" aria-labelledby="t2">
+          <h3 data-en="Hotel management system">Mfumo wa kusimamia hoteli</h3>
+          <p data-en="It stops one room being booked twice. Pick an arrival day; striped days are taken.">Unazuia chumba kimoja kuuzwa mara mbili. Chagua siku ya kufika; siku zenye mistari zimeshachukuliwa.</p>
+          <div class="days mb-4" id="days"></div>
+          <div class="d-flex justify-content-between fw-semibold">
+            <label class="form-label mb-0" for="nights" data-en="Nights">Usiku</label><output id="nOut" for="nights"></output>
+          </div>
+          <input class="form-range" id="nights" type="range" min="1" max="5" value="2">
+        </div>
+      </div>
+      <div class="col-lg-5 p-4 p-lg-5 result d-flex flex-column" aria-live="polite">
+        <h3 id="resTitle"></h3>
+        <div class="bubble mt-3" id="bubble"></div>
+        <p class="small mt-auto mb-0 pt-4" data-en="This is only a demo. Nothing is sent.">Hii ni demo tu. Hakuna kinachotumwa.</p>
+      </div>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- ==================== HUDUMA ==================== -->
+<section class="who section" id="huduma">
+  <div class="container-fluid">
+    <h2 data-en="Your hard work deserves to be seen">Jasho lako linastahili kuonekana</h2>
+    <dl class="row row-cols-1 row-cols-md-2 row-cols-lg-3 gy-5 gx-lg-5 mt-2 mb-0">
+      <div class="col rise"><dt data-en="Shops and payments">Maduka na malipo</dt>
+        <dd data-en="Spend less of your day answering “how much?”. Customers see the product and price, choose, and the order lands on your WhatsApp. If you need it, they can pay online too.">Punguza kujibu “bei gani?” siku nzima. Mteja anaona bidhaa na bei, anachagua, na oda inaingia WhatsApp yako. Ukihitaji, analipia hapo hapo mtandaoni.</dd></div>
+      <div class="col rise"><dt data-en="Hotels and lodges">Hoteli na lodge</dt>
+        <dd data-en="Let guests feel welcome before they arrive. Rooms, photos and bookings, with no room sold twice.">Mgeni ajisikie amekaribishwa kabla hajafika. Vyumba, picha na booking, bila chumba kimoja kuuzwa mara mbili.</dd></div>
+      <div class="col rise"><dt data-en="Safari companies">Kampuni za safari</dt>
+        <dd data-en="Let travellers smell the Serengeti dust while they are still at home. Your trips, day by day, and an easy way to ask you.">Mgeni asikie harufu ya vumbi la Serengeti akiwa bado kwao. Safari zako, siku kwa siku, na njia rahisi ya kukuuliza.</dd></div>
+      <div class="col rise"><dt data-en="NGOs">Mashirika (NGO)</dt>
+        <dd data-en="Behind every number there is a person. I’ll help you tell their story with respect, in Swahili and English.">Nyuma ya kila namba kuna mtu. Nitawasaidia kusimulia habari zake kwa heshima, kwa Kiswahili na Kiingereza.</dd></div>
+      <div class="col rise"><dt data-en="A design of your own (UI/UX)">Muundo wa kipekee (UI/UX)</dt>
+        <dd data-en="Your website shouldn’t look like your neighbour’s. I draw a design that comes out of your business, not out of a template.">Website yako isifanane na ya jirani. Nachora muundo unaotoka kwenye biashara yako, si kwenye template.</dd></div>
+      <div class="col rise"><dt data-en="Speed and Google (SEO)">Kasi na Google (SEO)</dt>
+        <dd data-en="Nobody likes to wait. Light pages with words Google can read, so the people looking for you can find you more easily.">Hakuna anayependa kusubiri. Kurasa nyepesi, zenye maelezo ambayo Google inayaelewa, ili wanaokutafuta wakupate kwa urahisi.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- ==================== MAONI YA WATEJA (Bootstrap: Carousel) ====================
+     Inajificha yenyewe mpaka uweke maoni ya kweli kwenye REVIEWS (tafuta neno hilo chini) -->
+<section class="said section pt-0" id="maoni" hidden>
+  <div class="container-fluid">
+    <h2 class="mb-5" data-en="What clients say">Wateja wanasemaje</h2>
+    <div class="carousel slide" id="slider" data-bs-ride="carousel" data-bs-interval="7000">
+      <div class="carousel-inner" id="slides"></div>
+      <div class="carousel-indicators" id="dots"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== KUHUSU MIMI ==================== -->
+<section class="me paper" id="mimi">
+  <div class="container-fluid">
+    <h2 data-en="I started out not knowing what HTML was.">Nilianza bila kujua HTML ni nini.</h2>
+    <div class="row gy-5 gx-lg-5 mt-0 mt-lg-2">
+      <div class="col-lg-7 order-lg-last words ps-lg-5">
+        <p data-en="I taught myself to build websites right here in Arusha, one line of code at a time.">Nilijifunza kutengeneza website mwenyewe, hapa hapa Arusha, mstari mmoja wa code baada ya mwingine.</p>
+        <p data-en="So I know what it is to start with little. Hand me your business and I’ll give it the same care, whether it’s big or only just beginning.">Kwa hiyo najua inavyokuwa kuanza na kidogo. Ukinipa biashara yako, naipa uzito ule ule, iwe kubwa au ndiyo kwanza inaanza.</p>
+        <p data-en="I keep my websites light, because your customer may be on a small data bundle. And I start in Swahili, because that is where your customer feels at home.">Natengeneza website nyepesi, kwa sababu mteja wako huenda ana bando dogo. Na naanza na Kiswahili, kwa sababu hapo ndipo mteja wako anajisikia nyumbani.</p>
+        <p class="fw-bold" data-en="My philosophy is short: quality over quantity.">Falsafa yangu ni fupi: ubora kuliko wingi.</p>
+        <div class="stats row row-cols-3 gx-3 gx-md-4 my-4">
+          <div class="col"><strong id="count"></strong><span data-en="projects I have built">miradi niliyojenga</span></div>
+          <div class="col"><strong>2</strong><span data-en="languages: Swahili and English">lugha: Kiswahili na Kiingereza</span></div>
+          <div class="col"><strong>100%</strong><span data-en="original design, no templates">muundo wa kipekee, si template</span></div>
+        </div>
+        <a class="btn btn-dark" href="#wasiliana" data-en="Work with me">Fanya kazi na mimi</a>
+      </div>
+      <div class="col-lg-5">
+        <img class="face" src="gregory.jpg" width="800" height="1000" loading="lazy" alt="Gregory amekaa kando ya ukuta wa mawe ya njano" data-en-alt="Gregory sitting beside a yellow stone wall">
+      </div>
+    </div>
+  </div>
+  <svg class="ridge" id="ridge" viewBox="0 0 1000 200" preserveAspectRatio="none" aria-hidden="true"></svg>
+</section>
+
+<!-- ==================== MAWASILIANO ==================== -->
+<section class="warm section" id="wasiliana">
+  <div class="container-fluid">
+    <div class="row gy-5 gx-lg-5">
+      <div class="col-lg-6">
+        <h2 data-en="Your business has a story. Tell me.">Biashara yako ina hadithi. Nisimulie.</h2>
+        <p class="mt-3" data-en="Use your own everyday words. WhatsApp opens with your message ready to send, and you’ll be talking to me directly.">Andika kwa maneno yako ya kawaida. WhatsApp itafunguka na ujumbe wako tayari, na utazungumza na mimi mwenyewe.</p>
+        <ul class="reach list-unstyled mb-0">
+          <li><a href="https://wa.me/255749361456"><svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg>+255 749 361 456</a></li>
+          <li><a href="mailto:gregorynaiman80@gmail.com"><svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg>gregorynaiman80@gmail.com</a></li>
+          <li><span><svg class="ico" aria-hidden="true"><use href="#i-geo"/></svg>Arusha, Tanzania</span></li>
+        </ul>
+      </div>
+      <div class="col-lg-6">
+        <!-- Bootstrap: Forms + Validation -->
+        <form id="form" novalidate>
+          <div class="mb-4">
+            <label class="form-label" for="fName" data-en="Your name">Jina lako</label>
+            <input class="form-control" id="fName" name="n" required autocomplete="name" aria-describedby="eName">
+            <div class="invalid-feedback" id="eName" data-en="Write your name, so I know who I’m talking to.">Andika jina lako, nijue naongea na nani.</div>
+          </div>
+          <div class="mb-4">
+            <label class="form-label" for="fBiz" data-en="Your business">Biashara yako</label>
+            <input class="form-control" id="fBiz" name="b" required autocomplete="organization" aria-describedby="eBiz">
+            <div class="invalid-feedback" id="eBiz" data-en="Write your business name, even if you’re just starting.">Andika jina la biashara yako, hata kama ndiyo inaanza.</div>
+          </div>
+          <div class="mb-4">
+            <label class="form-label" for="fNeed" data-en="What do you need?">Unahitaji nini?</label>
+            <textarea class="form-control" id="fNeed" name="m" rows="4" required aria-describedby="eNeed"></textarea>
+            <div class="invalid-feedback" id="eNeed" data-en="Tell me what you need, even in one sentence.">Niambie unachohitaji, hata kwa sentensi moja.</div>
+          </div>
+          <div class="d-grid gap-2">
+            <button class="btn btn-dark" type="submit" value="wa" data-en="Open WhatsApp">Fungua WhatsApp</button>
+            <button class="btn btn-outline-dark" type="submit" value="email" data-en="Write by email instead">Tumia email badala yake</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Ramani ya Northern Circuit -->
+    <div class="row gy-4 gx-lg-5 mt-5 pt-lg-5 align-items-center">
+      <div class="col-lg-4">
+        <h3 class="fs-2" data-en="I’m in Arusha. My work travels further.">Nipo Arusha. Kazi yangu inafika mbali zaidi.</h3>
+        <div class="mt-4" aria-live="polite">
+          <strong id="placeName"></strong>
+          <p class="mb-0 mt-1" id="placeText"></p>
+        </div>
+      </div>
+      <div class="col-lg-8">
+        <div class="map" id="map" role="group" aria-label="Ramani ya kaskazini mwa Tanzania" data-en-label="Map of northern Tanzania"><svg id="land" viewBox="0 0 700 440" aria-hidden="true"></svg></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="container-fluid d-flex flex-wrap align-items-center row-gap-2 py-4">
+  <span class="me-auto pe-4">© 2026 Gregory, Arusha</span>
+  <div class="d-flex flex-wrap column-gap-4">
+    <a class="py-2" href="https://www.instagram.com/_grego_ry/"><svg class="ico me-2" aria-hidden="true"><use href="#i-ig"/></svg>Instagram</a>
+    <a class="py-2" href="https://tiktok.com/@wakaskazini1"><svg class="ico me-2" aria-hidden="true"><use href="#i-tt"/></svg>TikTok</a>
+    <a class="py-2" href="https://www.facebook.com/share/1Etmp2Emor/"><svg class="ico me-2" aria-hidden="true"><use href="#i-fb"/></svg>Facebook</a>
+  </div>
+</footer>
+
+<a class="float" id="float" href="https://wa.me/255749361456" aria-label="Niandikie WhatsApp" data-en-label="Message me on WhatsApp"><svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg></a>
+
+<!-- ==================== DIRISHA LA MRADI (Bootstrap: Modal) ==================== -->
+<div class="modal fade" id="project" tabindex="-1" aria-labelledby="pName" aria-hidden="true" data-bs-theme="dark">
+  <div class="modal-dialog modal-dialog-centered modal-xl modal-fullscreen-sm-down modal-dialog-scrollable">
+    <div class="modal-content">
+      <button class="btn-close" type="button" data-bs-dismiss="modal" aria-label="Funga" data-en-label="Close"></button>
+      <div class="modal-body p-0">
+        <div class="row g-0">
+          <div class="col-lg-6"><div class="art" id="pArt" aria-hidden="true"></div></div>
+          <div class="col-lg-6 p-4 p-lg-5">
+            <p class="mb-2" id="pKind"></p>
+            <h2 class="fs-1" id="pName"></h2>
+            <p class="mt-3" id="pText"></p>
+            <p><span data-en="Built with">Kilichotumika</span>: <strong id="pStack"></strong></p>
+            <div class="d-flex flex-wrap gap-2 mt-4">
+              <a class="btn btn-primary" id="pAsk" target="_blank" rel="noopener" data-en="I want something like this">Nataka kitu kama hiki</a>
+              <button class="btn btn-outline-light" id="pDemo" type="button" data-en="Try the demo">Jaribu demo</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== UJUMBE BAADA YA FOMU (Bootstrap: Modal) ==================== -->
+<div class="modal fade" id="sent" tabindex="-1" aria-labelledby="sentTitle" aria-hidden="true" data-bs-theme="dark">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content p-4 p-sm-5">
+      <h2 class="fs-2" id="sentTitle" data-en="One step left">Umebakiza hatua moja</h2>
+      <p class="mt-3" id="sentText"></p>
+      <div class="d-flex flex-wrap gap-2 mt-2">
+        <button class="btn btn-primary" type="button" data-bs-dismiss="modal" data-en="Got it">Sawa</button>
+        <a class="btn btn-outline-light" id="sentAgain" target="_blank" rel="noopener" data-en="It didn’t open">Haijafunguka</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const PHONE = '255749361456', EMAIL = 'gregorynaiman80@gmail.com';
+let en = false;                                   // false = Kiswahili, true = English
+const say = (sw, e) => en ? e : sw;
+const tzs = n => 'TZS ' + n.toLocaleString('en-US');
+const wa = text => `https://wa.me/${PHONE}?text=${encodeURIComponent(text)}`;
+const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const html = document.documentElement;
+
+/* ==================== 1. KICHWA KINACHOFUATA JUA ==================== */
+const HEADS = [   // [kuanzia dakika, Kiswahili, English]
+  [0,    'Umelala. Duka lako bado linapokea oda.', 'You’re asleep. Your shop is still taking orders.'],
+  [330,  'Kumekucha. Ulipolala, duka lako lilikuwa wazi.', 'Good morning. While you slept, your shop stayed open.'],
+  [600,  'Uko bize na mteja. Website inahudumia wengine.', 'You’re serving one customer. Your website serves the rest.'],
+  [1020, 'Jua linazama. Duka lako halifungwi.', 'The sun is setting. Your shop doesn’t close.'],
+  [1260, 'Umelala. Duka lako bado linapokea oda.', 'You’re asleep. Your shop is still taking orders.']
+];
+function headline(){
+  const h = HEADS.filter(x => x[0] <= mins).pop(), t = say(h[1], h[2]);
+  if ($('head').textContent !== t) $('head').textContent = t;
+}
+
+/* ==================== 2. MLIMA NA JUA ==================== */
+const cv = $('scene'), cx = cv.getContext('2d');
+let W, H, mins = 1080, sway = 0;
+const noise = (x, z) => Math.sin(x*23+z*9)*.5 + Math.sin(x*51-z*31)*.28 + Math.sin(x*97+z*57)*.16;
+function height(x, z){
+  const g = (cx, cz, sx, sz) => Math.exp(-((x-cx)**2)/sx - ((z-cz)**2)/sz);
+  const kibo = Math.min(g(.62,.3,.028,.05)*1.18, .93);          // kilele bapa cha Kibo
+  const mawenzi = g(.87,.3,.0032,.02)*.42*(1+.35*Math.sin(x*140)); // Mawenzi
+  const base = g(.68,.35,.12,.12)*.2;
+  return Math.max(0, kibo*.8 + mawenzi + base + noise(x,z)*(.018+.035*kibo));
+}
+const mix = (a, b, t) => a.map((v, i) => Math.round(v + (b[i]-v)*t));
+const rgb = c => `rgb(${c})`;
+// saa: [juu, kati, upeo]
+const SKY = [
+  [0,    [3,20,30],  [5,34,46],   [10,58,70]],
+  [320,  [4,28,42],  [12,62,78],  [60,96,110]],
+  [385,  [8,56,74],  [44,108,118],[255,176,92]],
+  [480,  [6,72,90],  [18,108,122],[150,214,208]],
+  [960,  [6,72,90],  [18,108,122],[150,214,208]],
+  [1090, [8,50,68],  [84,84,96],  [255,140,70]],
+  [1150, [5,32,48],  [22,54,76],  [120,82,92]],
+  [1230, [3,20,30],  [5,34,46],   [10,58,70]],
+  [1440, [3,20,30],  [5,34,46],   [10,58,70]]
+];
+function sky(m){
+  let i = 0; while (i < SKY.length-2 && m > SKY[i+1][0]) i++;
+  const a = SKY[i], b = SKY[i+1], t = (m-a[0])/(b[0]-a[0]);
+  return [1,2,3].map(k => mix(a[k], b[k], t));
+}
+function draw(){
+  const small = W < 820, floor = H - 84, horizon = H*(small ? .82 : .72);
+  const s = sky(mins), day = Math.max(0, Math.sin((mins-375)/730*Math.PI));
+  const g = cx.createLinearGradient(0,0,0,horizon);
+  g.addColorStop(0,rgb(s[0])); g.addColorStop(.62,rgb(s[1])); g.addColorStop(1,rgb(s[2]));
+  cx.fillStyle = g; cx.fillRect(0,0,W,H);
+
+  const dark = Math.max(0, 1 - day*5) * (mins<390||mins>1080 ? 1 : 0);
+  if (dark) { cx.fillStyle = '#fff';
+    for (let i=0;i<150;i++){ cx.globalAlpha = dark*(.25+.6*((i*37%10)/10)); const r = i%11 ? 1 : 1.8;
+      cx.fillRect((i*0.6180339%1)*W, (i*0.7548776%1)*horizon, r, r); } cx.globalAlpha = 1; }
+
+  // jua: linachomoza mashariki (kulia), linazama magharibi (kushoto)
+  const p = (mins-375)/730;
+  if (p > -.08 && p < 1.08){
+    const x = W*(.95-(small ? .75 : .43)*p), y = horizon + 30 - Math.sin(p*Math.PI)*horizon*(small ? .27 : .58), r = small ? 26 : 44;
+    const low = 1-day, glow = cx.createRadialGradient(x,y,r*.5,x,y,r*(4+low*6));
+    glow.addColorStop(0,`rgba(255,205,110,${.35+.3*low})`); glow.addColorStop(1,'rgba(255,190,90,0)');
+    cx.fillStyle = glow; cx.fillRect(0,0,W,H);
+    cx.fillStyle = '#FFD27A'; cx.beginPath(); cx.arc(x,y,r,0,7); cx.fill();
+  }
+
+  const rows = small ? 34 : 50, cols = small ? 110 : 200, amp = H*(small ? .2 : .4);
+  const ground = mix([4,30,40],[9,74,86],day), line = mix([70,140,150],[175,238,230],.25+.75*day);
+  for (let r=0;r<rows;r++){
+    const z = r/(rows-1), y0 = horizon + (floor-horizon+30)*Math.pow(z,1.5);
+    const zoom = 1 + z*.5, pts = [];
+    for (let c=0;c<=cols;c++){
+      const u = c/cols, x = (u-.5)/zoom*(small?.8:1.05) + (small?.66:.5) + sway*(z-.3)*.12, h = height(x,z);
+      pts.push([u*W, y0-h*amp, h]);
+    }
+    cx.beginPath(); cx.moveTo(0,H); pts.forEach(q => cx.lineTo(q[0],q[1])); cx.lineTo(W,H); cx.closePath();
+    cx.fillStyle = rgb(ground); cx.fill();
+    cx.lineWidth = 1; cx.strokeStyle = `rgba(${line},${.3+.35*z})`;
+    cx.beginPath(); pts.forEach((q,i) => i ? cx.lineTo(q[0],q[1]) : cx.moveTo(q[0],q[1])); cx.stroke();
+    cx.strokeStyle = '#fff'; cx.lineWidth = 1.7; cx.beginPath();   // barafu kileleni
+    pts.forEach((q,i) => { if (i && q[2]>.72 && pts[i-1][2]>.72){ cx.moveTo(pts[i-1][0],pts[i-1][1]); cx.lineTo(q[0],q[1]); } });
+    cx.stroke();
+  }
+}
+let queued = false;
+const paint = () => { if (!queued){ queued = true; requestAnimationFrame(() => { queued = false; draw(); }); } };
+function size(){
+  if (W === cv.clientWidth && H === cv.clientHeight) return;   // address bar ya simu isichoreshe upya
+  const d = Math.min(devicePixelRatio||1, 2); W = cv.clientWidth; H = cv.clientHeight;
+  cv.width = W*d; cv.height = H*d; cx.setTransform(d,0,0,d,0,0); paint();
+}
+
+/* Jua likizama, site inakuwa dark. Button ya Usiku/Mchana inasogeza jua. */
+const isNight = m => m < 365 || m >= 1120;
+function theme(){
+  const night = isNight(mins);
+  html.dataset.bsTheme = night ? 'dark' : 'light';
+  $('themeText').textContent = night ? say('Mchana','Day') : say('Usiku','Night');
+  $('themeIcon').setAttribute('href', night ? '#i-sun' : '#i-moon');
+}
+let live = true;                                  // true = tunafuata saa halisi ya Arusha
+const now = () => { const d = new Date(); return (d.getUTCHours()*60 + d.getUTCMinutes() + 180) % 1440; };
+function setTime(m){
+  mins = m; $('hour').value = m;
+  const t = String(Math.floor(m/60)).padStart(2,'0') + ':' + String(Math.floor(m%60)).padStart(2,'0');
+  $('time').textContent = t; $('hour').setAttribute('aria-valuetext', t); headline(); theme(); paint();
+}
+$('hour').oninput = e => { live = false; setTime(+e.target.value); };
+$('theme').onclick = () => {
+  const want = !isNight(mins);                    // tunataka usiku?
+  live = want === isNight(now()); setTime(live ? now() : want ? 1290 : 600);
+};
+setInterval(() => { if (live) setTime(now()); }, 30000);
+addEventListener('resize', size);
+if (!calm && matchMedia('(hover:hover)').matches)
+  document.querySelector('.hero').addEventListener('pointermove', e => { sway = e.clientX/W - .5; paint(); });
+size(); setTime(now());
+
+/* ==================== 3. MIRADI ====================
+   Kuongeza mradi: nakili mstari mmoja hapa chini na ubadilishe maneno. [Kiswahili, English]
+   img:'asili.jpg'  huweka screenshot halisi badala ya mchoro.
+   demo: 0, 1, 2    hufungua demo husika.   reel:true  huuonyesha kwenye gurudumu la 3D.
+   cat: 'duka', 'utalii', 'mfumo' (kwa ajili ya filter). */
+const rep = (n, f) => Array.from({length:n}, (_, i) => f(i)).join('');
+const svg = (bg, body) => `<svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice"><rect width="800" height="500" fill="${bg}"/>${body}</svg>`;
+const CODE = svg('#0E8F7E', `<g fill="none" stroke-width="16" stroke-linecap="round"><path d="M90 400H710" stroke="#D6FFF4"/><path d="M170 400C250 400 230 290 320 290H620" stroke="#FFC24B"/><path d="M320 290C400 290 380 180 460 180H700" stroke="#FF8A6B"/><path d="M460 180C520 180 510 90 580 90H700" stroke="#063F39"/></g>` + [[170,400],[400,400],[560,400],[320,290],[520,290],[460,180],[620,180],[580,90],[700,90]].map(c => `<circle cx="${c[0]}" cy="${c[1]}" r="23" fill="#fff" stroke="#063F39" stroke-width="9"/>`).join(''));
+const TICKET = svg('#D9563B', [[-9,'#FFF3DA','#D9563B',250,190],[7,'#FFC24B','#7A2415',330,300]].map(([a,c,d,x,y]) => `<g transform="translate(${x} ${y}) rotate(${a})"><path d="M-190-80H230V-22A22 22 0 0 0 230 22V80H-190V22A22 22 0 0 0-190-22Z" fill="${c}"/><path d="M96-80V80" stroke="${d}" stroke-width="5" stroke-dasharray="3 13" stroke-linecap="round"/><path d="M-150 34 -92-34-60-4-34-28 22 34Z" fill="${d}"/><circle cx="4" cy="-38" r="15" fill="${d}"/><path d="M128-30H196M128 0H196M128 30H172" stroke="${d}" stroke-width="10" stroke-linecap="round"/></g>`).join(''));
+const TOOLS = 'JavaScript, Node.js, Express, SQLite';
+const projects = [
+  {n:'Asili Market', reel:true, demo:0, cat:['duka'], stack:'HTML, CSS, JavaScript',
+   kind:['Duka la vyakula mtandaoni','Online grocery shop'],
+   text:['Sokoni bila foleni. Mteja anajaza kikapu akiwa nyumbani, na oda inafika WhatsApp.','The market without the queue. Customers fill a basket at home and the order arrives on WhatsApp.'],
+   more:['Duka la vyakula vya Arusha. Kila bidhaa inaonyesha ilikotoka, kama kwenye daftari la mkulima. Mteja anajaza kikapu na kumalizia oda kwenye WhatsApp.','A grocery shop for Arusha. Each product shows where it came from, like a page in a farmer’s ledger. Customers fill a basket and finish the order on WhatsApp.'],
+   art: svg('#DDE8A6', rep(3, i => `<g transform="translate(${130+i*270} ${255+(i%2)*-30}) rotate(${-14+i*16})"><path d="M0-190C52-190 62-92 100-22 140 60 96 170 0 170S-140 60-100-22C-62-92-52-190 0-190Z" fill="#27401F"/><path d="M0-168C40-168 50-82 84-14 118 58 80 150 0 150S-118 58-84-14C-50-82-40-168 0-168Z" fill="#A9C24A"/><path d="M0-142C30-142 40-70 68-6 96 56 66 128 0 128S-96 56-68-6C-40-70-30-142 0-142Z" fill="#EFF0B4"/><circle cy="54" r="50" fill="${i===1?'#EFF0B4':'#7A4521'}" stroke="${i===1?'#C9CC86':'#5b3015'}" stroke-width="5"/></g>`))},
+  {n:'Ghala Mchele', reel:true, demo:1, cat:['duka'], stack:'HTML, CSS, JavaScript, SVG',
+   kind:['Muuzaji wa mchele wa jumla','Rice wholesaler'],
+   text:['Hakuna kupiga hesabu kwenye karatasi. Mteja anachagua kilo, bei inajitokeza kwa shilingi.','No more sums on paper. The customer picks the kilos and the price appears in shillings.'],
+   more:['Website ya Kiswahili kwanza kwa muuza mchele wa jumla. Ina kikokotoo cha bei kwa shilingi, michoro 13 ya SVG iliyochorwa kwa ajili yake, na oda kupitia WhatsApp.','A Swahili-first site for a rice wholesaler. It has a live price calculator in shillings, 13 SVG drawings made for it, and ordering through WhatsApp.'],
+   art: svg('#A8321F', rep(170, i => { const a = i*2.39996, d = 25*Math.sqrt(i+1); return `<ellipse cx="${(400+d*1.35*Math.cos(a)).toFixed(1)}" cy="${(250+d*Math.sin(a)).toFixed(1)}" rx="17" ry="5.6" fill="${i%5?'#FFF3DA':'#F6CF8B'}" transform="rotate(${(a*57.3+90*(i%3)).toFixed(0)} ${(400+d*1.35*Math.cos(a)).toFixed(1)} ${(250+d*Math.sin(a)).toFixed(1)})"/>`; }))},
+  {n:'Karibu Hotel', reel:true, demo:2, cat:['utalii','mfumo'], stack:'Node.js, Express, SQLite, JavaScript',
+   kind:['Mfumo wa kusimamia hoteli','Hotel management system'],
+   text:['Mgeni aliyechoka na safari asikute chumba chake kimeuzwa. Mfumo unazuia booking kugongana.','No tired traveller should find their room already sold. The system stops bookings from clashing.'],
+   more:['Mfumo kamili wa kurasa nne: vyumba, wageni, booking na dashboard. Unazuia booking kugongana, na unafuatilia kila booking kuanzia mwanzo hadi mgeni anapoondoka.','A complete four-page system: rooms, guests, bookings and a dashboard. It stops bookings from clashing and follows each one from start to check-out.'],
+   art: svg('#1B2A6B', rep(40, i => { const x = 60+(i%8)*87, y = 40+Math.floor(i/8)*87, on = [2,5,9,12,13,19,22,27,30,36].includes(i); return `<rect x="${x}" y="${y}" width="70" height="70" fill="${on?'#FFC24B':'#30429A'}"/>${on?`<path d="M${x} ${y+70}V${y+44}H${x+70}V${y+70}Z" fill="#E07B39"/><rect x="${x+8}" y="${y+34}" width="24" height="13" fill="#fff"/>`:''}`; }))},
+  {n:'Gregory Safari', reel:true, cat:['utalii'], stack:'HTML, CSS, JavaScript',
+   kind:['Website ya safari za kifahari','Luxury safari website'],
+   text:['Jua, vumbi na ukimya wa porini, kabla mgeni hajapanda ndege.','Sun, dust and the quiet of the bush, before the guest has even boarded a plane.'],
+   more:['Website ya safari za kifahari kutoka Arusha. Menyu inakufuata unaposhuka, sehemu zinajitokeza taratibu, na WhatsApp iko karibu kila wakati.','A site for luxury safaris out of Arusha. The menu follows you down the page, sections appear gently, and WhatsApp is always close.'],
+   art: svg('#F0763A', `<circle cx="520" cy="300" r="150" fill="#FFD98A"/><path d="M0 330Q200 290 420 335T800 320V500H0Z" fill="#8E2F24"/><path d="M0 400Q260 360 800 410V500H0Z" fill="#3B1420"/><g fill="#3B1420"><path d="M262 420Q276 320 262 236L282 236Q296 320 292 420Z"/><path d="M268 300Q220 250 170 226L180 218Q240 240 276 280ZM284 290Q330 240 390 220L380 212Q320 226 280 270Z"/><path d="M80 228Q120 158 270 150T470 222Q380 206 280 222T80 228Z"/><path d="M160 164Q210 110 300 112T410 168Q290 140 160 164Z"/></g>`)},
+  {n:'Savannah Soul', full:'Savannah Soul Journeys', reel:true, cat:['utalii'], stack:'HTML, CSS',
+   kind:['Safari za upigaji picha','Photographic safaris'],
+   text:['Savannah Soul Journeys: kwa wanaoweza kusubiri saa nzima kwa ajili ya picha moja.','Savannah Soul Journeys: for people who will wait an hour for a single photograph.'],
+   more:['Website ya safari za upigaji picha Tanzania. Picha ndizo zinazoongea: gallery kubwa, menyu rahisi ya simu, na button ya WhatsApp.','A site for photographic expeditions in Tanzania. The pictures do the talking: a large gallery, a simple phone menu, and a WhatsApp button.'],
+   art: svg('#E9DFF2', `<circle cx="400" cy="250" r="226" fill="#2C1B47"/><circle cx="400" cy="250" r="96" fill="#FFB0A0"/><path d="M306 268Q350 226 392 262T494 262A96 96 0 0 1 306 268Z" fill="#5B2A86"/>` + rep(8, i => `<path d="M400 154L590 180A206 206 0 0 0 520 86Z" fill="${i%2?'#6D45A3':'#8A63BF'}" transform="rotate(${i*45} 400 250)"/>`))},
+  {n:'Tours Booking', cat:['utalii','mfumo'], stack:'Node.js, Express, SQLite',
+   kind:['Mfumo wa booking za tours','Tour booking system'],
+   more:['Mfumo wa kupokea booking za tours. Niliujenga nikitumia terminal ya Linux kwenye simu.','A system for taking tour bookings. I built it using a Linux terminal on a phone.'],
+   art: TICKET},
+  {n:'GitHub Explorer', cat:['mfumo'], stack:TOOLS, art:CODE,
+   kind:['Zana kwa developers','Tool for developers'],
+   more:['Zana ya kutafuta na kuangalia miradi iliyopo GitHub.','A tool for finding and looking through projects on GitHub.']},
+  {n:'Portfolio Generator', cat:['mfumo'], stack:TOOLS, art:CODE,
+   kind:['Zana kwa developers','Tool for developers'],
+   more:['Developer anajaza taarifa zake, zana inamtengenezea portfolio.','A developer fills in their details and the tool makes them a portfolio.']},
+  {n:'Case Study Builder', cat:['mfumo'], stack:TOOLS, art:CODE,
+   kind:['Zana kwa developers','Tool for developers'],
+   more:['Inamsaidia developer kuandika case study ya mradi wake.','It helps a developer write up a case study of their project.']},
+  {n:'Developer Dashboard', cat:['mfumo'], stack:TOOLS, art:CODE,
+   kind:['Zana kwa developers','Tool for developers'],
+   more:['Dashboard inayokusanya zana hizi za developer sehemu moja.','A dashboard that brings these developer tools together in one place.']},
+  {n:'Zana 4 za Code', nEn:'4 Code Tools', reel:true, group:true, cat:[], stack:TOOLS,
+   kind:['Zana kwa developers','Tools for developers'],
+   text:['GitHub explorer, portfolio generator, case study builder na dashboard, kwa Node.js na SQLite.','A GitHub explorer, portfolio generator, case study builder and dashboard, in Node.js and SQLite.'],
+   more:['Zana nne nilizojenga kwa ajili ya developers: GitHub explorer, portfolio generator, case study builder na dashboard.','Four tools I built for developers: a GitHub explorer, a portfolio generator, a case study builder and a dashboard.'],
+   art: CODE}
+];
+const nameOf = p => en && p.nEn || p.full || p.n;
+const work = projects.filter(p => p.reel), list = projects.filter(p => !p.group);
+$('count').textContent = list.length;
+
+/* ---------- Dirisha la maelezo (Bootstrap Modal) ---------- */
+let opener = null, after = null;
+const box = id => bootstrap.Modal.getOrCreateInstance($(id));
+function openProject(p, from){
+  const name = nameOf(p); opener = from; after = null;
+  $('pArt').innerHTML = p.img ? `<img src="${p.img}" alt="">` : p.art;
+  $('pKind').textContent = say(...p.kind); $('pName').textContent = name; $('pText').textContent = say(...p.more); $('pStack').textContent = p.stack;
+  $('pAsk').href = wa(say(`Habari Gregory, nimeona "${name}" kwenye website yako. Nataka kitu kama hicho kwa biashara yangu.`, `Hello Gregory, I saw "${name}" on your website. I would like something like it for my business.`));
+  $('pDemo').hidden = p.demo === undefined;
+  $('pDemo').onclick = () => { after = () => { pick(p.demo); $('jaribu').scrollIntoView(); }; box('project').hide(); };
+  box('project').show();
+}
+$('project').addEventListener('hidden.bs.modal', () => { if (after) after(); else if (opener) opener.focus({preventScroll:true}); });
+
+/* ---------- Orodha na filter ---------- */
+let cat = '';
+function drawRows(){
+  $('rows').innerHTML = list.map((p,i) => cat && !p.cat.includes(cat) ? '' : `<li class="rise"><button type="button" class="rowbtn" data-i="${i}">
+    <span class="t">${nameOf(p)}</span><span class="k">${say(...p.kind)}</span><span class="s">${p.stack}</span><span class="plus" aria-hidden="true">+</span></button></li>`).join('');
+}
+$('rows').onclick = e => { const b = e.target.closest('button'); if (b) openProject(list[b.dataset.i], b); };
+const chips = [...$('filters').children];
+chips.forEach(b => {
+  b.querySelector('small').textContent = list.filter(p => !b.dataset.cat || p.cat.includes(b.dataset.cat)).length;
+  b.onclick = () => { cat = b.dataset.cat; chips.forEach(x => { x.classList.toggle('active', x === b); x.setAttribute('aria-pressed', x === b); }); drawRows(); };
+});
+drawRows();
+
+/* ==================== 4. REEL YA 3D ==================== */
+const STEP = 46, reel = $('reel'), stage = document.querySelector('.stage');
+const stacked = matchMedia('(max-width:991.98px) and (orientation:portrait)');
+$('names').innerHTML = work.map((w,i) => `<li><button type="button" data-i="${i}">${w.n}</button></li>`).join('');
+$('ring').innerHTML = work.map(w => `<div class="cover">${w.img ? `<img src="${w.img}" alt="" loading="lazy">` : w.art}</div>`).join('');
+const covers = [...$('ring').children], labels = [...$('names').children];
+let at = 0, goal = 0, shown = -1, spinning = false;
+function reelText(force){
+  const i = Math.round(at); if (i === shown && !force) return; shown = i;
+  $('aboutText').textContent = say(...work[i].text);
+  $('aboutBtn').hidden = work[i].demo === undefined;
+  labels.forEach((l,k) => { l.firstChild.setAttribute('aria-current', k === i); l.firstChild.textContent = en && work[k].nEn || work[k].n; });
+}
+let R = 0, nR = 0, alone = false;   // vipimo vya magurudumu mawili: picha (R) na majina (nR)
+function measure(){
+  const box = $('names').parentElement, tall = labels[0].firstChild.offsetHeight;
+  R = covers[0].offsetHeight*1.32;
+  const room = ($('about').offsetTop - box.offsetTop - box.offsetHeight/2 - tall*.6)/Math.sin(40*Math.PI/180);
+  nR = Math.min(innerHeight*.34, 300, room);
+  alone = stacked.matches || nR < tall*1.7;   // nafasi ikiwa ndogo, onyesha jina moja tu
+  if (alone) nR = 70;
+}
+function place(){
+  covers.forEach((c,i) => { const d = i-at;
+    c.style.visibility = Math.abs(d) < 1.95 ? 'visible' : 'hidden';
+    c.style.transform = `translateY(-50%) translateZ(${-R}px) rotateX(${-d*STEP}deg) translateZ(${R}px)`;
+    c.style.setProperty('--dim', Math.min(.8, Math.abs(d)*.62)); });
+  labels.forEach((l,i) => { const d = i-at, a = Math.abs(d);
+    const o = alone ? 1-a*2 : a < 1 ? 1-a*.7 : .3-(a-1)*.9;
+    l.style.visibility = o > 0 ? 'visible' : 'hidden'; l.style.opacity = Math.max(0, o);
+    l.style.transform = `translateZ(${-nR}px) rotateX(${-d*40}deg) translateZ(${nR}px)`; });
+  reelText();
+}
+function spin(){
+  at += (goal-at)*.16; if (Math.abs(goal-at) < .002) at = goal;
+  place(); if (at !== goal) requestAnimationFrame(spin); else spinning = false;
+}
+function follow(){
+  const span = reel.offsetHeight - stage.offsetHeight, p = Math.max(0, Math.min(1, -reel.getBoundingClientRect().top/span))*(work.length-1);
+  const k = Math.floor(p), f = Math.max(0, Math.min(1, (p-k-.25)/.5));   // inatulia kidogo kwenye kila project
+  goal = k + f*f*(3-2*f);
+  if (calm) { at = Math.round(p); goal = at; place(); }
+  else if (!spinning && at !== goal) { spinning = true; requestAnimationFrame(spin); }
+}
+const goTo = i => scrollTo({top: reel.offsetTop + (reel.offsetHeight-stage.offsetHeight)*i/(work.length-1), behavior: calm ? 'auto' : 'smooth'});
+$('names').onclick = e => { const b = e.target.closest('button'); if (b) goTo(+b.dataset.i); };
+$('names').onkeydown = e => { const d = {ArrowDown:1,ArrowUp:-1}[e.key]; if (!d) return; e.preventDefault();
+  const i = Math.max(0, Math.min(work.length-1, +e.target.dataset.i + d)); labels[i].style.visibility = 'visible'; labels[i].firstChild.focus({preventScroll:true}); goTo(i); };
+$('aboutBtn').onclick = () => pick(work[shown].demo);
+$('aboutMore').onclick = e => openProject(work[shown], e.currentTarget);
+addEventListener('resize', () => { measure(); follow(); place(); });
+measure(); place();
+document.fonts.ready.then(() => { measure(); place(); });
+
+/* ==================== 5. DEMO ==================== */
+let tab = 0, start = 0;
+const goods = [
+  {sw:'Parachichi, kilo\u00a01', en:'Avocados, 1\u00a0kg', p:4000, q:2},
+  {sw:'Asali, chupa 500\u00a0g', en:'Honey, 500\u00a0g jar', p:12000, q:1},
+  {sw:'Kahawa ya Arusha, 250\u00a0g', en:'Arusha coffee, 250\u00a0g', p:15000, q:0}
+];
+const taken = [3,4];
+function drawCart(){
+  $('cart').innerHTML = goods.map((g,i) => `<div class="item d-flex align-items-center gap-2 py-2">
+      <div class="me-auto py-1">${say(g.sw,g.en)}<small>${tzs(g.p)}</small></div>
+      <button type="button" class="btn btn-outline-dark btn-step" data-i="${i}" data-d="-1" aria-label="${say('Punguza','Remove one')}: ${say(g.sw,g.en)}">−</button>
+      <b>${g.q}</b>
+      <button type="button" class="btn btn-outline-dark btn-step" data-i="${i}" data-d="1" aria-label="${say('Ongeza','Add one')}: ${say(g.sw,g.en)}">+</button>
+    </div>`).join('')
+    + `<div class="total mt-4">${tzs(goods.reduce((s,g)=>s+g.p*g.q,0))}</div>`;
+}
+$('cart').onclick = e => {
+  const b = e.target.closest('.btn-step'); if (!b) return;
+  const g = goods[b.dataset.i]; g.q = Math.max(0, Math.min(20, g.q + +b.dataset.d));
+  drawCart(); $('cart').querySelector(`[data-i="${b.dataset.i}"][data-d="${b.dataset.d}"]`).focus(); update();
+};
+const names = () => en ? ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'] : ['J3','J4','J5','Alh','Iju','J1','J2'];
+const full = () => en ? ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'] : ['Jumatatu','Jumanne','Jumatano','Alhamisi','Ijumaa','Jumamosi','Jumapili'];
+function drawDays(){
+  const n = +$('nights').value;
+  $('days').innerHTML = names().map((d,i) => { const mine = i>=start && i<start+n, t = taken.includes(i);
+    return `<button type="button" data-i="${i}" aria-pressed="${i===start}" aria-label="${full()[i]}${t ? say(', imechukuliwa',', taken') : ''}" class="${mine&&t?'clash':mine?'mine':t?'taken':''}">${d}</button>`; }).join('');
+}
+$('days').onclick = e => { const b = e.target.closest('button'); if (!b) return;
+  start = +b.dataset.i; drawDays(); $('days').children[start].focus(); update(); };
+$('nights').oninput = () => { drawDays(); update(); };
+$('rice').onchange = $('kg').oninput = () => update();
+
+function update(){
+  const kg = +$('kg').value, n = +$('nights').value, r = $('rice'), b = $('bubble');
+  $('kgOut').textContent = kg + ' kg'; $('nOut').textContent = n; $('riceTotal').textContent = tzs(kg*r.value);
+  $('resTitle').textContent = tab === 2 ? say('Jibu la mfumo','What the system answers') : say('Ujumbe unaomfikia mwenye duka WhatsApp','The WhatsApp message the owner receives');
+  b.classList.remove('sys','bad');
+  if (tab === 0){
+    const c = goods.filter(g => g.q);
+    b.textContent = c.length ? say('Habari, naomba oda hii:','Hello, I’d like to order:') + '\n\n' + c.map(g => `${g.q} × ${say(g.sw,g.en)}`).join('\n') + '\n\n' + say('Jumla: ','Total: ') + tzs(c.reduce((s,g)=>s+g.p*g.q,0))
+      : say('Kikapu kipo tupu. Bonyeza + kuongeza bidhaa.','The cart is empty. Press + to add a product.');
+  } else if (tab === 1){
+    const t = r.options[r.selectedIndex].text;
+    b.textContent = say(`Habari, naomba mchele wa ${t}, kilo ${kg}.\n\nJumla: `, `Hello, I’d like ${kg} kg of ${t} rice.\n\nTotal: `) + tzs(kg*r.value);
+  } else {
+    const clash = taken.find(d => d >= start && d < start+n);
+    b.classList.add('sys');
+    if (clash !== undefined){ b.classList.add('bad');
+      b.textContent = say(`Haiwezekani. Chumba kimeshachukuliwa ${full()[clash]}. Chagua siku nyingine au punguza usiku.`, `Not available. The room is taken on ${full()[clash]}. Pick another day or fewer nights.`);
+    } else b.textContent = say(`Chumba kipo wazi. Kufika ${full()[start]}, usiku ${n}.`, `The room is free. Arriving ${full()[start]}, ${n} ${n>1?'nights':'night'}.`);
+  }
+}
+/* Bootstrap hubadilisha tab; sisi tunasikiliza "shown.bs.tab" ili kubadilisha ujumbe */
+const tabs = [...document.querySelectorAll('#tabs .nav-link')];
+const pick = i => bootstrap.Tab.getOrCreateInstance(tabs[i]).show();
+tabs.forEach((t,i) => t.addEventListener('shown.bs.tab', () => { tab = i; update(); }));
+drawCart(); drawDays(); update();
+
+/* ==================== 6. MAONI YA WATEJA ====================
+   Weka maoni ya KWELI tu, na omba ruhusa ya mteja kwanza. Mfano wa mstari mmoja:
+   {n:'Jina la mteja', b:'Biashara yake', sw:'Alichosema kwa Kiswahili', en:'What they said, in English'}, */
+const REVIEWS = [
+];
+function drawReviews(){
+  const any = REVIEWS.length > 0; $('maoni').hidden = $('maoniLink').hidden = !any; if (!any) return;
+  $('slides').innerHTML = REVIEWS.map((r,i) => `<figure class="carousel-item mb-0${i ? '' : ' active'}"><blockquote>${say(r.sw, r.en)}</blockquote><figcaption><strong>${r.n}</strong>, ${r.b}</figcaption></figure>`).join('');
+  $('dots').innerHTML = REVIEWS.length < 2 ? '' : REVIEWS.map((r,i) => `<button type="button" data-bs-target="#slider" data-bs-slide-to="${i}" aria-label="${r.n}"${i ? '' : ' class="active" aria-current="true"'}></button>`).join('');
+}
+drawReviews();
+
+/* ==================== 7. MLIMA MBELE YA PICHA ==================== */
+$('ridge').innerHTML = Array.from({length:13}, (_, r) => {
+  const z = .3 + r/12*.7, y0 = 138 + r*5.2;
+  const line = Array.from({length:121}, (_, c) => { const u = c/120; return `${(u*1000).toFixed(1)} ${(y0 - height(.08+u*.92, z)*128 - (1-z)*14*Math.sin(u*9+1)).toFixed(1)}`; }).join('L');
+  return `<path d="M${line}L1000 201L0 201Z" fill="var(--warm)"/><path d="M${line}" fill="none" stroke="var(--warm-ink)" stroke-opacity="${(.75-r*.05).toFixed(2)}" vector-effect="non-scaling-stroke"/>`;
+}).join('');
+
+/* ==================== 8. RAMANI YA KASKAZINI ====================
+   Pini zimewekwa kwa latitude na longitude halisi. Mistari ni ya urefu wa milima (imechorwa kwa hesabu). */
+const LON = 34.3, LAT = -2, SIZE = 200;           // kona ya juu kushoto, na pixels kwa digrii moja
+const spot = (lon, lat) => [(lon-LON)*SIZE, (LAT-lat)*SIZE];
+const PLACES = [
+  {n:'Arusha', at:[36.68,-3.37], side:'down', sw:'Nipo hapa. Tunaweza kukaa chini, tukanywa chai, tukaongea kuhusu biashara yako.', en:'This is where I am. We can sit down, have some tea, and talk about your business.'},
+  {n:'Kilimanjaro', at:[37.35,-3.07], side:'up', sw:'Kwa wanaopandisha wageni mlimani: ratiba ya kila siku na bei, bila kujibu swali lile lile kila asubuhi.', en:'For those who take guests up the mountain: each day’s plan and the price, without answering the same question every morning.'},
+  {n:'Manyara', at:[35.83,-3.58], side:'down', sw:'Kwa lodge ndogo: uonekane mkubwa mtandaoni hata ukiwa na vyumba vitano.', en:'For small lodges: look big online, even with five rooms.'},
+  {n:'Ngorongoro', at:[35.58,-3.17], side:'up', sw:'Kwa waongozaji: safari zako na maulizo ya wageni sehemu moja.', en:'For guides: your trips and your guests’ questions in one place.'},
+  {n:'Serengeti', at:[34.82,-2.43], side:'down', sw:'Kwa kambi za porini: picha zinazofunguka hata mtandao ukiwa dhaifu.', en:'For camps in the bush: photos that open even when the signal is weak.'}
+];
+let here = 0;
+function drawPlace(){
+  $('placeName').textContent = PLACES[here].n; $('placeText').textContent = say(PLACES[here].sw, PLACES[here].en);
+  [...$('map').querySelectorAll('.pin')].forEach((b,i) => b.setAttribute('aria-pressed', i === here));
+}
+(function land(){
+  const hills = [[37.35,-3.07,5.9,.2],[36.75,-3.24,4.4,.13],[35.62,-3.1,3,.25],[35.86,-3.02,1.4,.12],[35.58,-3.17,-2,.075],[35.91,-2.76,2.6,.07],[36.23,-2.86,2.4,.09],[36.1,-2.62,2.3,.08],[36.7,-2.7,2.2,.07],[36.42,-3.27,1.9,.1],[34.95,-2.2,1.3,.16],[34.6,-2.9,1.1,.2],[37.7,-3.75,1.5,.16],[36.5,-4.05,1.2,.2]];
+  const lift = (x, y) => { const lon = LON+x/SIZE, lat = LAT-y/SIZE; return hills.reduce((s,[a,b,h,w]) => s + h*Math.exp(-((lon-a)**2+(lat-b)**2)/(2*w*w)), .25*Math.sin(x/61)+.22*Math.cos(y/47+x/90)); };
+  const S = 7, nx = 100, ny = 63, g = Array.from({length:ny+1}, (_, j) => Array.from({length:nx+1}, (_, i) => lift(i*S, j*S))); let d = '';
+  for (let L=.55; L<6; L+=.45) for (let j=0;j<ny;j++) for (let i=0;i<nx;i++){
+    const c = [[i,j],[i+1,j],[i+1,j+1],[i,j+1]].map(([a,b]) => [a*S, b*S, g[b][a]]), cut = [];
+    c.forEach((p,k) => { const q = c[(k+1)%4]; if ((p[2] > L) !== (q[2] > L)){ const t = (L-p[2])/(q[2]-p[2]); cut.push((p[0]+(q[0]-p[0])*t).toFixed(1)+' '+(p[1]+(q[1]-p[1])*t).toFixed(1)); } });
+    for (let k=0;k+1<cut.length;k+=2) d += `M${cut[k]}L${cut[k+1]}`;
+  }
+  const lake = (lon, lat, rx, ry, turn) => { const [x,y] = spot(lon,lat); return `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" transform="rotate(${turn} ${x} ${y})"/>`; };
+  const road = [4,3,2,0,1].map(i => spot(...PLACES[i].at).map(v => v.toFixed(0)).join(' ')).join('L');
+  $('land').innerHTML = `<g fill="var(--warm-ink)" fill-opacity=".16">${lake(35.82,-3.62,11,37,12)}${lake(36.02,-2.42,17,42,8)}${lake(35.05,-3.62,14,58,40)}</g>
+    <path d="${d}" fill="none" stroke="var(--warm-ink)" stroke-opacity=".42" stroke-width="1"/>
+    <path d="M${road}" fill="none" stroke="var(--warm-ink)" stroke-width="3" stroke-dasharray="1 9" stroke-linecap="round"/>`;
+  PLACES.forEach((p,i) => { const [x,y] = spot(...p.at), b = document.createElement('button');
+    b.type = 'button'; b.className = 'pin'; b.style.cssText = `left:${x/7}%;top:${y/4.4}%`; b.innerHTML = `<span class="${p.side}">${p.n}</span>`; b.onclick = () => { here = i; drawPlace(); }; $('map').append(b); });
+  drawPlace();
+})();
+
+/* ==================== 9. FOMU: INAFUNGUA WHATSAPP AU EMAIL ==================== */
+$('form').onsubmit = e => {
+  e.preventDefault(); const form = e.target;
+  form.querySelectorAll('.form-control').forEach(x => { if (!x.value.trim()) x.value = ''; });
+  if (!form.checkValidity()) {            // Bootstrap huonyesha ujumbe wa kosa chini ya kila sehemu
+    form.classList.add('was-validated'); form.querySelector(':invalid').focus(); return;
+  }
+  const f = new FormData(form), n = f.get('n').trim(), b = f.get('b').trim(), mail = e.submitter && e.submitter.value === 'email';
+  const text = say(`Habari Gregory, naitwa ${n}, biashara yangu ni ${b}.\n\n${f.get('m')}`, `Hello Gregory, I'm ${n} from ${b}.\n\n${f.get('m')}`);
+  const url = mail ? `mailto:${EMAIL}?subject=${encodeURIComponent('Website: ' + b)}&body=${encodeURIComponent(text)}` : wa(text);
+  if (mail) location.href = url;
+  else { const w = open(url, '_blank'); if (w) w.opener = null; else location.href = url; }
+  $('sentText').textContent = mail
+    ? say(`${n}, email yako iko tayari. Bonyeza "Tuma" ndani yake ili inifikie. Nitakujibu ndani ya saa 24.`, `${n}, your email is ready. Press Send in it so it reaches me. I'll reply within 24 hours.`)
+    : say(`${n}, WhatsApp imefunguka na ujumbe wako. Bonyeza kitufe cha kutuma ili unifikie. Nitakujibu ndani ya saa 24.`, `${n}, WhatsApp has opened with your message. Press send there so it reaches me. I'll reply within 24 hours.`);
+  $('sentAgain').href = url; box('sent').show();
+};
+
+/* ==================== 10. LUGHA ==================== */
+const texts = [...document.querySelectorAll('[data-en]')].map(el => ({el, sw: el.textContent, en: el.dataset.en}));
+const marks = [...document.querySelectorAll('[data-en-label],[data-en-alt]')].map(el => { const k = el.dataset.enAlt ? 'alt' : 'aria-label';
+  return {el, k, sw: el.getAttribute(k), en: el.dataset.enAlt || el.dataset.enLabel}; });
+$('lang').onclick = () => {
+  en = !en; html.lang = en ? 'en' : 'sw';
+  texts.forEach(t => t.el.textContent = en ? t.en : t.sw);
+  marks.forEach(t => t.el.setAttribute(t.k, en ? t.en : t.sw));
+  $('lang').textContent = en ? 'Kiswahili' : 'English'; $('lang').lang = en ? 'sw' : 'en';
+  document.title = say('Gregory, web developer wa Arusha', 'Gregory, web developer in Arusha');
+  headline(); theme(); reelText(true); drawRows(); drawCart(); drawDays(); update(); drawReviews(); drawPlace();
+};
+
+/* ==================== 11. MENYU, MSTARI WA JUA, WHATSAPP, MOUSE ==================== */
+const nav = document.querySelector('.navbar'), links = [...document.querySelectorAll('#menu a')];
+$('menu').onclick = e => { if (e.target.closest('a')) bootstrap.Collapse.getOrCreateInstance($('menu'), {toggle:false}).hide(); };
+let lastY = scrollY;
+function onScroll(){
+  const y = scrollY, h = innerHeight, rect = el => el.getBoundingClientRect();
+  nav.classList.toggle('solid', y > 30);
+  if (y > lastY + 3 && y > h*.5 && !$('menu').classList.contains('show')) nav.classList.add('away');
+  else if (y < lastY - 3 || y <= h*.5) nav.classList.remove('away');
+  lastY = y;
+  $('sunline').style.setProperty('--p', Math.min(1, y/Math.max(1, html.scrollHeight - h)).toFixed(4));
+  links.forEach(a => { const r = rect(document.querySelector(a.hash)), on = r.top < h/2 && r.bottom > h/2; a.classList.toggle('active', on); });
+  $('float').classList.toggle('on', rect(reel).bottom < h/2 && rect($('wasiliana')).top > h*.7);
+  follow();
+}
+addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+if (!calm && matchMedia('(hover:hover) and (pointer:fine)').matches){
+  const c = $('cursor'); c.style.opacity = 0; c.hidden = false;
+  addEventListener('pointermove', e => { c.style.opacity = 1; c.style.transform = `translate(${e.clientX}px,${e.clientY}px)`;
+    c.classList.toggle('big', !!e.target.closest('a,button,input,select,textarea')); }, {passive:true});
+  html.addEventListener('mouseleave', () => c.style.opacity = 0);
+}
+</script>
+
+<!-- Bootstrap 5.3.9 (JavaScript): menyu, tabs, madirisha na maoni.
+     Iko mwisho ili mlima uonekane mara moja hata internet ikiwa ndogo. -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
+</body>
+</html>
