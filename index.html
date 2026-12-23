@@ -6,6 +6,17 @@
 <title>Gregory, web developer wa Arusha</title>
 <meta name="description" content="Umelala, duka lako bado linapokea oda. Website nyepesi zinazoleta oda WhatsApp. Gregory, web developer, Arusha.">
 <meta name="theme-color" content="#062B36">
+<link rel="preload" as="image" href="picha/kilimanjaro.webp" fetchpriority="high">
+<!-- Picha na maneno yanayoonekana ukituma link WhatsApp, Instagram au Facebook -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gregorynaiman80-ctrl.github.io/my-portifolio/">
+<meta property="og:title" content="Gregory, web developer wa Arusha">
+<meta property="og:description" content="Umelala, duka lako bado linapokea oda. Website nyepesi zinazoleta oda kwenye WhatsApp yako.">
+<meta property="og:image" content="https://gregorynaiman80-ctrl.github.io/my-portifolio/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="sw_TZ">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23062B36'/%3E%3Ccircle cx='19' cy='12' r='6' fill='%23FFC24B'/%3E%3Cpath d='M2 28 10 15h6l5 6 3-4 6 11z' fill='%23A5E9E1'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 
@@ -201,9 +212,11 @@ h3{font-size:1.25rem;font-stretch:120%}
 #scene{position:absolute;inset:0;width:100%;height:100%}
 .hero .btn-dark{--bs-btn-color:var(--white);--bs-btn-bg:rgba(6,43,54,.92);--bs-btn-padding-y:10.5px;--bs-btn-border-width:1.5px;--bs-btn-border-color:rgba(165,233,225,.4);
   --bs-btn-hover-color:var(--white);--bs-btn-hover-bg:var(--petrol-2);--bs-btn-hover-border-color:var(--glacier);--bs-btn-active-color:var(--white);--bs-btn-active-bg:var(--petrol-2)}
-.pitch{max-width:1000px;margin-left:0;padding-top:clamp(12px,5vh,64px)}
+.pitch{max-width:1120px;margin-left:0;padding-top:clamp(12px,5vh,64px)}
 .pitch h1{font-size:clamp(1.62rem,3.75vw,3.7rem)}
-.pitch p{max-width:46ch;margin:20px 0 0;font-size:clamp(1.05rem,1.5vw,1.2rem)}
+.pitch h1,.pitch p{text-shadow:0 0 22px rgba(4,32,44,.55),0 1px 3px rgba(4,32,44,.3)}
+.pitch p{text-shadow:0 0 16px rgba(4,32,44,.8),0 1px 3px rgba(4,32,44,.45)}
+.pitch p{max-width:54ch;margin:20px 0 0;font-size:clamp(1.05rem,1.5vw,1.2rem)}
 .clock{background:var(--petrol);padding-block:16px 20px}
 .clock output{font-family:"Anybody",sans-serif;font-stretch:150%;font-weight:700;font-size:1.7rem;font-variant-numeric:tabular-nums;min-width:4.6em}
 .clock .form-label{font-size:.95rem;font-weight:400;color:var(--glacier)}
@@ -218,6 +231,8 @@ h3{font-size:1.25rem;font-stretch:120%}
 .ring{position:absolute;inset:0;transform-style:preserve-3d}
 .cover{position:absolute;left:0;right:0;top:50%;max-width:96vh;margin-left:auto;aspect-ratio:8/5;backface-visibility:hidden;overflow:hidden;will-change:transform}
 .cover svg,.cover img,.art svg,.art img{display:block;width:100%;height:100%;object-fit:cover}
+.cover img,.art img{position:absolute;inset:0;opacity:0;transition:opacity .5s}      /* mchoro kwanza, picha inaingia juu yake ikifika */
+.cover img.on,.art img.on{opacity:1}
 .cover::after{content:"";position:absolute;inset:0;background:var(--petrol);opacity:var(--dim,0)}
 .about{position:absolute;left:var(--pad);bottom:clamp(24px,6vh,64px);width:min(40ch,38vw);min-height:148px}
 
@@ -231,10 +246,14 @@ h3{font-size:1.25rem;font-stretch:120%}
 .rowbtn .s{color:var(--glacier)}
 .rowbtn .plus{font-size:1.7rem;line-height:1;color:var(--sun);text-align:right}
 @media (hover:hover){.rowbtn:hover{background:var(--petrol-2);padding-inline:20px}}
-.art{height:100%;min-height:220px}
+.art{position:relative;overflow:hidden;height:100%;min-height:220px}
 
 /* ---------- Demo ---------- */
 .bench{background:var(--card)}
+.bench .front{height:auto;min-height:0;background:var(--petrol-2)}      /* picha ya duka lililochaguliwa */
+.front>div{position:absolute;inset:0;opacity:0;transition:opacity .4s}
+.front>div.on{opacity:1}
+@media (max-width:991.98px){.bench .front{height:clamp(176px,46vw,300px)}}
 .tab-pane>p{margin:10px 0 28px;max-width:52ch}
 .total{font-family:"Anybody",sans-serif;font-stretch:125%;font-weight:800;font-size:clamp(1.6rem,3.4vw,2.5rem);line-height:1.1;font-variant-numeric:tabular-nums}
 .item{border-bottom:1px solid var(--rule)}
@@ -266,8 +285,10 @@ h3{font-size:1.25rem;font-stretch:120%}
 .words{padding-bottom:clamp(150px,17vw,230px)}
 .stats strong{display:block;font-family:"Anybody",sans-serif;font-stretch:125%;font-weight:800;font-size:clamp(1.5rem,3.4vw,2.7rem);line-height:1.1}
 .stats span{display:block;font-size:.95rem;line-height:1.35}
+.portrait{position:relative;height:100%}
 .face{display:block;width:100%;height:auto;min-height:100%;aspect-ratio:4/5;object-fit:cover;object-position:56% 20%;background:#C9A867}
 .ridge{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:clamp(120px,15vw,200px);pointer-events:none}
+.near{left:calc(var(--pad)*-1);width:calc(100% + var(--pad)*2);height:118px}      /* simu: mlima mwepesi mbele ya picha */
 
 /* ---------- Mawasiliano na ramani ---------- */
 .warm p{max-width:44ch}
@@ -291,7 +312,7 @@ h3{font-size:1.25rem;font-stretch:120%}
   .rowbtn .plus{grid-area:1/2/3/3}
   .rowbtn .s{display:none}
   .art{height:min(38vh,280px);min-height:0}
-  .words{padding-bottom:0}
+  .words{padding-bottom:158px}
 }
 @media (max-width:767.98px){
   .nav-tabs{--bs-nav-link-padding-x:2px}
@@ -309,6 +330,7 @@ h3{font-size:1.25rem;font-stretch:120%}
   .about .btn{--bs-btn-padding-x:16px}
 }
 @media (max-width:359.98px) and (orientation:portrait){.about{min-height:176px}}
+@media (max-width:359.98px){.days button{font-size:.84rem}}
 @media (max-height:519.98px) and (orientation:landscape){ /* simu iliyolazwa */
   .stage{min-height:0}
   .names{height:46%}
@@ -430,9 +452,10 @@ h3{font-size:1.25rem;font-stretch:120%}
       <li class="nav-item flex-fill flex-md-grow-0" role="presentation"><button class="nav-link w-100" id="t2" type="button" role="tab" data-bs-toggle="tab" data-bs-target="#p2" aria-controls="p2" aria-selected="false">Karibu Hotel</button></li>
     </ul>
 
-    <!-- Bootstrap: Grid (safu 7 + 5 = 12) -->
+    <!-- Bootstrap: Grid (safu 3 + 5 + 4 = 12): duka, oda, kisha ujumbe -->
     <div class="row g-0 bench">
-      <div class="col-lg-7 p-4 p-lg-5 tab-content">
+      <div class="col-lg-3 art front" id="front" aria-hidden="true"></div>
+      <div class="col-lg-5 p-4 p-xl-5 tab-content">
         <div class="tab-pane active" id="p0" role="tabpanel" aria-labelledby="t0">
           <h3 data-en="Online grocery shop">Duka la vyakula mtandaoni</h3>
           <p data-en="Customers fill a cart and check out through WhatsApp.">Mteja anajaza kikapu, kisha anamalizia oda kupitia WhatsApp.</p>
@@ -463,7 +486,7 @@ h3{font-size:1.25rem;font-stretch:120%}
           <input class="form-range" id="nights" type="range" min="1" max="5" value="2">
         </div>
       </div>
-      <div class="col-lg-5 p-4 p-lg-5 result d-flex flex-column" aria-live="polite">
+      <div class="col-lg-4 p-4 p-xl-5 result d-flex flex-column" aria-live="polite">
         <h3 id="resTitle"></h3>
         <div class="bubble mt-3" id="bubble"></div>
         <p class="small mt-auto mb-0 pt-4" data-en="This is only a demo. Nothing is sent.">Hii ni demo tu. Hakuna kinachotumwa.</p>
@@ -510,8 +533,14 @@ h3{font-size:1.25rem;font-stretch:120%}
 <section class="me paper" id="mimi">
   <div class="container-fluid">
     <h2 data-en="I started out not knowing what HTML was.">Nilianza bila kujua HTML ni nini.</h2>
-    <div class="row gy-5 gx-lg-5 mt-0 mt-lg-2">
-      <div class="col-lg-7 order-lg-last words ps-lg-5">
+    <div class="row gy-4 gx-lg-5 mt-0 mt-lg-3">
+      <div class="col-lg-5">
+        <div class="portrait">
+          <img class="face" src="gregory.jpg" width="800" height="1000" loading="lazy" alt="Gregory amekaa kando ya ukuta wa mawe ya njano" data-en-alt="Gregory sitting beside a yellow stone wall">
+          <svg class="ridge near d-lg-none" viewBox="0 0 1000 200" preserveAspectRatio="none" aria-hidden="true"></svg>
+        </div>
+      </div>
+      <div class="col-lg-7 words ps-lg-5">
         <p data-en="I taught myself to build websites right here in Arusha, one line of code at a time.">Nilijifunza kutengeneza website mwenyewe, hapa hapa Arusha, mstari mmoja wa code baada ya mwingine.</p>
         <p data-en="So I know what it is to start with little. Hand me your business and I’ll give it the same care, whether it’s big or only just beginning.">Kwa hiyo najua inavyokuwa kuanza na kidogo. Ukinipa biashara yako, naipa uzito ule ule, iwe kubwa au ndiyo kwanza inaanza.</p>
         <p data-en="I keep my websites light, because your customer may be on a small data bundle. And I start in Swahili, because that is where your customer feels at home.">Natengeneza website nyepesi, kwa sababu mteja wako huenda ana bando dogo. Na naanza na Kiswahili, kwa sababu hapo ndipo mteja wako anajisikia nyumbani.</p>
@@ -522,9 +551,6 @@ h3{font-size:1.25rem;font-stretch:120%}
           <div class="col"><strong>100%</strong><span data-en="original design, no templates">muundo wa kipekee, si template</span></div>
         </div>
         <a class="btn btn-dark" href="#wasiliana" data-en="Work with me">Fanya kazi na mimi</a>
-      </div>
-      <div class="col-lg-5">
-        <img class="face" src="gregory.jpg" width="800" height="1000" loading="lazy" alt="Gregory amekaa kando ya ukuta wa mawe ya njano" data-en-alt="Gregory sitting beside a yellow stone wall">
       </div>
     </div>
   </div>
@@ -611,6 +637,7 @@ h3{font-size:1.25rem;font-stretch:120%}
             <h2 class="fs-1" id="pName"></h2>
             <p class="mt-3" id="pText"></p>
             <p><span data-en="Built with">Kilichotumika</span>: <strong id="pStack"></strong></p>
+            <p class="small mb-0" id="pBy" hidden></p>
             <div class="d-flex flex-wrap gap-2 mt-4">
               <a class="btn btn-primary" id="pAsk" target="_blank" rel="noopener" data-en="I want something like this">Nataka kitu kama hiki</a>
               <button class="btn btn-outline-light" id="pDemo" type="button" data-en="Try the demo">Jaribu demo</button>
@@ -662,6 +689,61 @@ function headline(){
 /* ==================== 2. MLIMA NA JUA ==================== */
 const cv = $('scene'), cx = cv.getContext('2d');
 let W, H, mins = 1080, sway = 0;
+const mix = (a, b, t) => a.map((v, i) => v + (b[i]-v)*t);
+const rgb = c => `rgb(${c.map(Math.round)})`;
+/* Rangi za anga na mwanga wa ardhi kwa kila saa: [dakika, anga juu, anga kati, upeo, mwanga wa ardhi, mawingu] */
+const SKY = [
+  [0,    [3,17,28],  [6,32,46],   [13,58,72],   [48,72,102],   [.12]],
+  [320,  [4,26,40],  [14,60,78],  [70,100,114], [66,84,110],   [.35]],
+  [385,  [10,56,74], [66,104,112],[255,178,96], [242,190,152], [.95]],
+  [480,  [6,72,92],  [24,114,130],[160,216,210],[250,240,224], [.55]],
+  [740,  [5,74,98],  [22,118,138],[158,218,216],[255,255,255], [.42]],
+  [960,  [6,72,92],  [30,112,126],[186,214,196],[255,246,228], [.60]],
+  [1060, [10,54,72], [92,96,100], [255,156,78], [246,190,146], [1]],
+  [1105, [8,40,58],  [82,64,82],  [236,104,62], [176,122,110], [1]],
+  [1150, [5,30,46],  [26,52,74],  [118,84,96],  [84,88,114],   [.55]],
+  [1230, [3,17,28],  [6,32,46],   [13,58,72],   [48,72,102],   [.12]],
+  [1440, [3,17,28],  [6,32,46],   [13,58,72],   [48,72,102],   [.12]]
+];
+function sky(m){
+  let i = 0; while (i < SKY.length-2 && m > SKY[i+1][0]) i++;
+  const a = SKY[i], b = SKY[i+1], t = (m-a[0])/(b[0]-a[0]);
+  return [1,2,3,4,5].map(k => mix(a[k], b[k], t));
+}
+
+/* ---------- Picha halisi ya Kilimanjaro ----------
+   Anga limeondolewa kwenye picha, kwa hiyo jua linapita nyuma ya mlima wenyewe.
+   Mpaka picha ifike, tunaonyesha mlima wa mistari hapo chini. */
+const grain = document.createElement('canvas'); grain.width = grain.height = 128;   // chembechembe za filamu: anga lisionyeshe mistari
+{ const x = grain.getContext('2d'), n = x.createImageData(128,128); for (let i=0;i<n.data.length;i+=4){ n.data[i] = n.data[i+1] = n.data[i+2] = Math.random()*255; n.data[i+3] = 255; } x.putImageData(n,0,0); }
+const land = new Image(), cloud = new Image();
+const GROUND = 152, PEAK = 1254;                  // ndani ya picha: mstari wa ardhi, na kilele cha Kibo
+const LAMPS = [[412,362,20],[447,374,26],[486,364,24],[516,352,14],[552,382,12],[610,342,18],[640,362,22],[678,366,16],[648,398,8]];   // taa za lodge
+let seen = 0, tinted = null, tintKey = '';
+land.onload = () => {
+  const t0 = performance.now(), go = () => { seen = calm ? 1 : Math.min(1, (performance.now()-t0)/800); draw(); if (seen < 1) requestAnimationFrame(go); };
+  go();
+};
+land.src = 'picha/kilimanjaro.webp'; cloud.onload = () => paint(); cloud.src = 'picha/mawingu.jpg';
+/* Paka ardhi rangi ya saa husika. Tunapaka sehemu inayoonekana tu, ili simu ndogo isichoke. */
+function tint(k, left, w, h, light, glow, dark, sunX){
+  const d = Math.min(devicePixelRatio||1, 2), key = [w,h,k,left,d,light.map(Math.round),glow.toFixed(2),dark.toFixed(2),Math.round(sunX)].join();
+  if (key === tintKey) return tinted; tintKey = key;
+  const c = tinted || (tinted = document.createElement('canvas')), put = () => x.drawImage(land, left, 0, land.width*k, land.height*k);
+  c.width = Math.ceil(w*d); c.height = Math.ceil(h*d); const x = c.getContext('2d'); x.scale(d, d);
+  put();
+  x.globalCompositeOperation = 'multiply'; x.fillStyle = rgb(light); x.fillRect(0, 0, w, h);
+  if (glow > .02){ const g = x.createRadialGradient(sunX, GROUND*k, 0, sunX, GROUND*k, land.width*k*.42);
+    g.addColorStop(0, `rgba(255,176,92,${.42*glow})`); g.addColorStop(1, 'rgba(255,150,70,0)');
+    x.globalCompositeOperation = 'overlay'; x.fillStyle = g; x.fillRect(0, 0, w, h); }
+  x.globalCompositeOperation = 'destination-in'; put();
+  if (dark > .02){ x.globalCompositeOperation = 'lighter';
+    LAMPS.forEach(([a,b,r]) => { a = a*k + left; b *= k; r *= k; const g = x.createRadialGradient(a, b, 0, a, b, r*1.9);
+      g.addColorStop(0, `rgba(255,190,96,${.85*dark})`); g.addColorStop(.25, `rgba(255,150,60,${.38*dark})`); g.addColorStop(1, 'rgba(255,120,40,0)');
+      x.fillStyle = g; x.fillRect(a-r*2, b-r*2, r*4, r*4); }); }
+  return c;
+}
+
 const noise = (x, z) => Math.sin(x*23+z*9)*.5 + Math.sin(x*51-z*31)*.28 + Math.sin(x*97+z*57)*.16;
 function height(x, z){
   const g = (cx, cz, sx, sz) => Math.exp(-((x-cx)**2)/sx - ((z-cz)**2)/sz);
@@ -670,54 +752,14 @@ function height(x, z){
   const base = g(.68,.35,.12,.12)*.2;
   return Math.max(0, kibo*.8 + mawenzi + base + noise(x,z)*(.018+.035*kibo));
 }
-const mix = (a, b, t) => a.map((v, i) => Math.round(v + (b[i]-v)*t));
-const rgb = c => `rgb(${c})`;
-// saa: [juu, kati, upeo]
-const SKY = [
-  [0,    [3,20,30],  [5,34,46],   [10,58,70]],
-  [320,  [4,28,42],  [12,62,78],  [60,96,110]],
-  [385,  [8,56,74],  [44,108,118],[255,176,92]],
-  [480,  [6,72,90],  [18,108,122],[150,214,208]],
-  [960,  [6,72,90],  [18,108,122],[150,214,208]],
-  [1090, [8,50,68],  [84,84,96],  [255,140,70]],
-  [1150, [5,32,48],  [22,54,76],  [120,82,92]],
-  [1230, [3,20,30],  [5,34,46],   [10,58,70]],
-  [1440, [3,20,30],  [5,34,46],   [10,58,70]]
-];
-function sky(m){
-  let i = 0; while (i < SKY.length-2 && m > SKY[i+1][0]) i++;
-  const a = SKY[i], b = SKY[i+1], t = (m-a[0])/(b[0]-a[0]);
-  return [1,2,3].map(k => mix(a[k], b[k], t));
-}
-function draw(){
-  const small = W < 820, floor = H - 84, horizon = H*(small ? .82 : .72);
-  const s = sky(mins), day = Math.max(0, Math.sin((mins-375)/730*Math.PI));
-  const g = cx.createLinearGradient(0,0,0,horizon);
-  g.addColorStop(0,rgb(s[0])); g.addColorStop(.62,rgb(s[1])); g.addColorStop(1,rgb(s[2]));
-  cx.fillStyle = g; cx.fillRect(0,0,W,H);
-
-  const dark = Math.max(0, 1 - day*5) * (mins<390||mins>1080 ? 1 : 0);
-  if (dark) { cx.fillStyle = '#fff';
-    for (let i=0;i<150;i++){ cx.globalAlpha = dark*(.25+.6*((i*37%10)/10)); const r = i%11 ? 1 : 1.8;
-      cx.fillRect((i*0.6180339%1)*W, (i*0.7548776%1)*horizon, r, r); } cx.globalAlpha = 1; }
-
-  // jua: linachomoza mashariki (kulia), linazama magharibi (kushoto)
-  const p = (mins-375)/730;
-  if (p > -.08 && p < 1.08){
-    const x = W*(.95-(small ? .75 : .43)*p), y = horizon + 30 - Math.sin(p*Math.PI)*horizon*(small ? .27 : .58), r = small ? 26 : 44;
-    const low = 1-day, glow = cx.createRadialGradient(x,y,r*.5,x,y,r*(4+low*6));
-    glow.addColorStop(0,`rgba(255,205,110,${.35+.3*low})`); glow.addColorStop(1,'rgba(255,190,90,0)');
-    cx.fillStyle = glow; cx.fillRect(0,0,W,H);
-    cx.fillStyle = '#FFD27A'; cx.beginPath(); cx.arc(x,y,r,0,7); cx.fill();
-  }
-
-  const rows = small ? 34 : 50, cols = small ? 110 : 200, amp = H*(small ? .2 : .4);
-  const ground = mix([4,30,40],[9,74,86],day), line = mix([70,140,150],[175,238,230],.25+.75*day);
+function sketch(horizon, floor, day, small, k){   // mlima wa mistari, umesimama pale pale picha itakapokaa
+  const rows = small ? 34 : 50, cols = small ? 110 : 200, amp = (GROUND-20)*k/.92, flip = small ? 1.344 : 1.32;
+  const ground = mix([4,30,40],[9,74,86],day), line = mix([70,140,150],[175,238,230],.25+.75*day).map(Math.round);
   for (let r=0;r<rows;r++){
     const z = r/(rows-1), y0 = horizon + (floor-horizon+30)*Math.pow(z,1.5);
     const zoom = 1 + z*.5, pts = [];
     for (let c=0;c<=cols;c++){
-      const u = c/cols, x = (u-.5)/zoom*(small?.8:1.05) + (small?.66:.5) + sway*(z-.3)*.12, h = height(x,z);
+      const u = c/cols, x = (u-.5)/zoom*(small?.8:1.05) + (small?.66:.5) + sway*(z-.3)*.12, h = height(flip-x,z);
       pts.push([u*W, y0-h*amp, h]);
     }
     cx.beginPath(); cx.moveTo(0,H); pts.forEach(q => cx.lineTo(q[0],q[1])); cx.lineTo(W,H); cx.closePath();
@@ -728,6 +770,53 @@ function draw(){
     pts.forEach((q,i) => { if (i && q[2]>.72 && pts[i-1][2]>.72){ cx.moveTo(pts[i-1][0],pts[i-1][1]); cx.lineTo(q[0],q[1]); } });
     cx.stroke();
   }
+}
+
+function draw(){
+  const small = W < 820, floor = H - 84, s = sky(mins), day = Math.max(0, Math.sin((mins-375)/730*Math.PI)), low = 1-day;
+  const horizon = H*(small ? .755 : .6);
+  const k = Math.max(small ? W/620 : W/1440, (floor-horizon+4)/454);      // 454 = kimo cha ardhi kwenye picha: ifike chini hata kwenye tablet ndefu
+  const g = cx.createLinearGradient(0,0,0,horizon);
+  g.addColorStop(0,rgb(s[0])); g.addColorStop(.62,rgb(s[1])); g.addColorStop(1,rgb(s[2]));
+  cx.fillStyle = g; cx.fillRect(0,0,W,H);
+
+  const dark = Math.max(0, 1 - day*5) * (mins<390||mins>1080 ? 1 : 0);
+  if (dark) { cx.fillStyle = '#fff';
+    for (let i=0;i<150;i++){ cx.globalAlpha = dark*(.25+.6*((i*37%10)/10)); const r = i%11 ? 1 : 1.8;
+      cx.fillRect((i*0.6180339%1)*W, (i*0.7548776%1)*horizon, r, r); } cx.globalAlpha = 1; }
+
+  /* Jua. Picha imepigwa kutoka kaskazini: Mawenzi (mashariki) iko kushoto, Kibo kulia.
+     Kwa hiyo jua linachomoza katikati ya vilele viwili na kuzama kulia, mbali na maneno. */
+  const p = (mins-375)/730, up = p > -.08 && p < 1.08, sunX = W*(small ? .24+.7*p : .59+.35*p), r = small ? 24 : 40; let sunY = 0;
+  if (up){
+    sunY = horizon + 14 - Math.pow(Math.max(0, Math.sin(p*Math.PI)), .85)*horizon*(small ? .2 : .43);
+    const halo = cx.createRadialGradient(sunX,sunY,r*.6,sunX,sunY,r*(4.5+low*(small ? 3 : 3.5)));
+    halo.addColorStop(0,`rgba(255,${Math.round(236-50*low)},${Math.round(196-90*low)},${.5+.12*low})`); halo.addColorStop(1,'rgba(255,190,90,0)');
+    cx.globalCompositeOperation = 'screen'; cx.fillStyle = halo; cx.fillRect(0,0,W,H); cx.globalCompositeOperation = 'source-over';
+  }
+  if (cloud.width){                               // mawingu ya picha ileile
+    cx.save(); cx.globalCompositeOperation = 'soft-light'; cx.globalAlpha = Math.min(1, s[4][0]);
+    const w = Math.max(W*1.12, horizon*2.6); cx.drawImage(cloud, (W-w)*(small ? .8 : .5) - sway*10, 0, w, horizon); cx.restore();
+  }
+  // upande wa maneno anga lina kivuli kidogo, ili yasomeke saa zote
+  const shade = small ? cx.createLinearGradient(0,0,0,horizon) : cx.createLinearGradient(0,0,W*.7,0);
+  shade.addColorStop(0,`rgba(4,32,44,${small ? .4 : .46})`); shade.addColorStop(small ? .72 : .78,'rgba(4,32,44,.36)'); shade.addColorStop(1,'rgba(4,32,44,0)');
+  cx.fillStyle = shade; cx.fillRect(0,0,W,horizon);
+
+  if (up){
+    const disc = cx.createRadialGradient(sunX,sunY,0,sunX,sunY,r);
+    disc.addColorStop(0, rgb(mix([255,246,216],[255,226,150],low))); disc.addColorStop(.94, rgb(mix([255,226,150],[255,190,92],low))); disc.addColorStop(1,`rgba(255,${Math.round(226-36*low)},${Math.round(150-58*low)},0)`);
+    cx.fillStyle = disc; cx.beginPath(); cx.arc(sunX,sunY,r,0,7); cx.fill();
+  }
+
+  if (seen < 1) sketch(horizon, floor, day, small, k);
+  if (seen > 0){
+    const y = horizon - GROUND*k, w = W+24, h = Math.min(land.height*k, H-y), warm = up ? Math.max(0, 1-day*1.9) : 0;
+    const c = tint(k, W*(small ? .58 : .70) - PEAK*k + 12, w, h, s[3], warm, dark, sunX + 12);
+    cx.globalAlpha = seen; cx.drawImage(c, -12 - sway*18, y, w, h); cx.globalAlpha = 1;
+  }
+  cx.save(); cx.setTransform(1,0,0,1,0,0); cx.globalCompositeOperation = 'soft-light'; cx.globalAlpha = cv.width > W ? .12 : .06;
+  cx.fillStyle = cx.createPattern(grain, 'repeat'); cx.fillRect(0,0,cv.width,cv.height); cx.restore();
 }
 let queued = false;
 const paint = () => { if (!queued){ queued = true; requestAnimationFrame(() => { queued = false; draw(); }); } };
@@ -765,7 +854,8 @@ size(); setTime(now());
 
 /* ==================== 3. MIRADI ====================
    Kuongeza mradi: nakili mstari mmoja hapa chini na ubadilishe maneno. [Kiswahili, English]
-   img:'asili.jpg'  huweka screenshot halisi badala ya mchoro.
+   img: picha ya jalada, 960x600. Ukipiga screenshot halisi ya mradi, iweke kwenye picha/ na ubadilishe jina hapa.
+   by: aliyepiga picha (Unsplash).   art: mchoro unaoonekana mpaka picha ifike.
    demo: 0, 1, 2    hufungua demo husika.   reel:true  huuonyesha kwenye gurudumu la 3D.
    cat: 'duka', 'utalii', 'mfumo' (kwa ajili ya filter). */
 const rep = (n, f) => Array.from({length:n}, (_, i) => f(i)).join('');
@@ -774,53 +864,54 @@ const CODE = svg('#0E8F7E', `<g fill="none" stroke-width="16" stroke-linecap="ro
 const TICKET = svg('#D9563B', [[-9,'#FFF3DA','#D9563B',250,190],[7,'#FFC24B','#7A2415',330,300]].map(([a,c,d,x,y]) => `<g transform="translate(${x} ${y}) rotate(${a})"><path d="M-190-80H230V-22A22 22 0 0 0 230 22V80H-190V22A22 22 0 0 0-190-22Z" fill="${c}"/><path d="M96-80V80" stroke="${d}" stroke-width="5" stroke-dasharray="3 13" stroke-linecap="round"/><path d="M-150 34 -92-34-60-4-34-28 22 34Z" fill="${d}"/><circle cx="4" cy="-38" r="15" fill="${d}"/><path d="M128-30H196M128 0H196M128 30H172" stroke="${d}" stroke-width="10" stroke-linecap="round"/></g>`).join(''));
 const TOOLS = 'JavaScript, Node.js, Express, SQLite';
 const projects = [
-  {n:'Asili Market', reel:true, demo:0, cat:['duka'], stack:'HTML, CSS, JavaScript',
+  {n:'Asili Market', img:'picha/soko.webp', by:'Ali Mkumbwa', reel:true, demo:0, cat:['duka'], stack:'HTML, CSS, JavaScript',
    kind:['Duka la vyakula mtandaoni','Online grocery shop'],
    text:['Sokoni bila foleni. Mteja anajaza kikapu akiwa nyumbani, na oda inafika WhatsApp.','The market without the queue. Customers fill a basket at home and the order arrives on WhatsApp.'],
    more:['Duka la vyakula vya Arusha. Kila bidhaa inaonyesha ilikotoka, kama kwenye daftari la mkulima. Mteja anajaza kikapu na kumalizia oda kwenye WhatsApp.','A grocery shop for Arusha. Each product shows where it came from, like a page in a farmer’s ledger. Customers fill a basket and finish the order on WhatsApp.'],
    art: svg('#DDE8A6', rep(3, i => `<g transform="translate(${130+i*270} ${255+(i%2)*-30}) rotate(${-14+i*16})"><path d="M0-190C52-190 62-92 100-22 140 60 96 170 0 170S-140 60-100-22C-62-92-52-190 0-190Z" fill="#27401F"/><path d="M0-168C40-168 50-82 84-14 118 58 80 150 0 150S-118 58-84-14C-50-82-40-168 0-168Z" fill="#A9C24A"/><path d="M0-142C30-142 40-70 68-6 96 56 66 128 0 128S-96 56-68-6C-40-70-30-142 0-142Z" fill="#EFF0B4"/><circle cy="54" r="50" fill="${i===1?'#EFF0B4':'#7A4521'}" stroke="${i===1?'#C9CC86':'#5b3015'}" stroke-width="5"/></g>`))},
-  {n:'Ghala Mchele', reel:true, demo:1, cat:['duka'], stack:'HTML, CSS, JavaScript, SVG',
+  {n:'Ghala Mchele', img:'picha/mchele.webp', by:'Nathan Cima', reel:true, demo:1, cat:['duka'], stack:'HTML, CSS, JavaScript, SVG',
    kind:['Muuzaji wa mchele wa jumla','Rice wholesaler'],
    text:['Hakuna kupiga hesabu kwenye karatasi. Mteja anachagua kilo, bei inajitokeza kwa shilingi.','No more sums on paper. The customer picks the kilos and the price appears in shillings.'],
    more:['Website ya Kiswahili kwanza kwa muuza mchele wa jumla. Ina kikokotoo cha bei kwa shilingi, michoro 13 ya SVG iliyochorwa kwa ajili yake, na oda kupitia WhatsApp.','A Swahili-first site for a rice wholesaler. It has a live price calculator in shillings, 13 SVG drawings made for it, and ordering through WhatsApp.'],
    art: svg('#A8321F', rep(170, i => { const a = i*2.39996, d = 25*Math.sqrt(i+1); return `<ellipse cx="${(400+d*1.35*Math.cos(a)).toFixed(1)}" cy="${(250+d*Math.sin(a)).toFixed(1)}" rx="17" ry="5.6" fill="${i%5?'#FFF3DA':'#F6CF8B'}" transform="rotate(${(a*57.3+90*(i%3)).toFixed(0)} ${(400+d*1.35*Math.cos(a)).toFixed(1)} ${(250+d*Math.sin(a)).toFixed(1)})"/>`; }))},
-  {n:'Karibu Hotel', reel:true, demo:2, cat:['utalii','mfumo'], stack:'Node.js, Express, SQLite, JavaScript',
+  {n:'Karibu Hotel', img:'picha/hoteli.webp', reel:true, demo:2, cat:['utalii','mfumo'], stack:'Node.js, Express, SQLite, JavaScript',
    kind:['Mfumo wa kusimamia hoteli','Hotel management system'],
    text:['Mgeni aliyechoka na safari asikute chumba chake kimeuzwa. Mfumo unazuia booking kugongana.','No tired traveller should find their room already sold. The system stops bookings from clashing.'],
    more:['Mfumo kamili wa kurasa nne: vyumba, wageni, booking na dashboard. Unazuia booking kugongana, na unafuatilia kila booking kuanzia mwanzo hadi mgeni anapoondoka.','A complete four-page system: rooms, guests, bookings and a dashboard. It stops bookings from clashing and follows each one from start to check-out.'],
    art: svg('#1B2A6B', rep(40, i => { const x = 60+(i%8)*87, y = 40+Math.floor(i/8)*87, on = [2,5,9,12,13,19,22,27,30,36].includes(i); return `<rect x="${x}" y="${y}" width="70" height="70" fill="${on?'#FFC24B':'#30429A'}"/>${on?`<path d="M${x} ${y+70}V${y+44}H${x+70}V${y+70}Z" fill="#E07B39"/><rect x="${x+8}" y="${y+34}" width="24" height="13" fill="#fff"/>`:''}`; }))},
-  {n:'Gregory Safari', reel:true, cat:['utalii'], stack:'HTML, CSS, JavaScript',
+  {n:'Gregory Safari', img:'picha/safari.webp', by:'David Clode', reel:true, cat:['utalii'], stack:'HTML, CSS, JavaScript',
    kind:['Website ya safari za kifahari','Luxury safari website'],
    text:['Jua, vumbi na ukimya wa porini, kabla mgeni hajapanda ndege.','Sun, dust and the quiet of the bush, before the guest has even boarded a plane.'],
    more:['Website ya safari za kifahari kutoka Arusha. Menyu inakufuata unaposhuka, sehemu zinajitokeza taratibu, na WhatsApp iko karibu kila wakati.','A site for luxury safaris out of Arusha. The menu follows you down the page, sections appear gently, and WhatsApp is always close.'],
    art: svg('#F0763A', `<circle cx="520" cy="300" r="150" fill="#FFD98A"/><path d="M0 330Q200 290 420 335T800 320V500H0Z" fill="#8E2F24"/><path d="M0 400Q260 360 800 410V500H0Z" fill="#3B1420"/><g fill="#3B1420"><path d="M262 420Q276 320 262 236L282 236Q296 320 292 420Z"/><path d="M268 300Q220 250 170 226L180 218Q240 240 276 280ZM284 290Q330 240 390 220L380 212Q320 226 280 270Z"/><path d="M80 228Q120 158 270 150T470 222Q380 206 280 222T80 228Z"/><path d="M160 164Q210 110 300 112T410 168Q290 140 160 164Z"/></g>`)},
-  {n:'Savannah Soul', full:'Savannah Soul Journeys', reel:true, cat:['utalii'], stack:'HTML, CSS',
+  {n:'Savannah Soul', img:'picha/twiga.webp', by:'Harshil Gudka', full:'Savannah Soul Journeys', reel:true, cat:['utalii'], stack:'HTML, CSS',
    kind:['Safari za upigaji picha','Photographic safaris'],
    text:['Savannah Soul Journeys: kwa wanaoweza kusubiri saa nzima kwa ajili ya picha moja.','Savannah Soul Journeys: for people who will wait an hour for a single photograph.'],
    more:['Website ya safari za upigaji picha Tanzania. Picha ndizo zinazoongea: gallery kubwa, menyu rahisi ya simu, na button ya WhatsApp.','A site for photographic expeditions in Tanzania. The pictures do the talking: a large gallery, a simple phone menu, and a WhatsApp button.'],
    art: svg('#E9DFF2', `<circle cx="400" cy="250" r="226" fill="#2C1B47"/><circle cx="400" cy="250" r="96" fill="#FFB0A0"/><path d="M306 268Q350 226 392 262T494 262A96 96 0 0 1 306 268Z" fill="#5B2A86"/>` + rep(8, i => `<path d="M400 154L590 180A206 206 0 0 0 520 86Z" fill="${i%2?'#6D45A3':'#8A63BF'}" transform="rotate(${i*45} 400 250)"/>`))},
-  {n:'Tours Booking', cat:['utalii','mfumo'], stack:'Node.js, Express, SQLite',
+  {n:'Tours Booking', img:'picha/puto.webp', by:'Sutirta Budiman', cat:['utalii','mfumo'], stack:'Node.js, Express, SQLite',
    kind:['Mfumo wa booking za tours','Tour booking system'],
    more:['Mfumo wa kupokea booking za tours. Niliujenga nikitumia terminal ya Linux kwenye simu.','A system for taking tour bookings. I built it using a Linux terminal on a phone.'],
    art: TICKET},
-  {n:'GitHub Explorer', cat:['mfumo'], stack:TOOLS, art:CODE,
+  {n:'GitHub Explorer', img:'picha/code.webp', by:'James Harrison', cat:['mfumo'], stack:TOOLS, art:CODE,
    kind:['Zana kwa developers','Tool for developers'],
    more:['Zana ya kutafuta na kuangalia miradi iliyopo GitHub.','A tool for finding and looking through projects on GitHub.']},
-  {n:'Portfolio Generator', cat:['mfumo'], stack:TOOLS, art:CODE,
+  {n:'Portfolio Generator', img:'picha/code.webp', by:'James Harrison', cat:['mfumo'], stack:TOOLS, art:CODE,
    kind:['Zana kwa developers','Tool for developers'],
    more:['Developer anajaza taarifa zake, zana inamtengenezea portfolio.','A developer fills in their details and the tool makes them a portfolio.']},
-  {n:'Case Study Builder', cat:['mfumo'], stack:TOOLS, art:CODE,
+  {n:'Case Study Builder', img:'picha/code.webp', by:'James Harrison', cat:['mfumo'], stack:TOOLS, art:CODE,
    kind:['Zana kwa developers','Tool for developers'],
    more:['Inamsaidia developer kuandika case study ya mradi wake.','It helps a developer write up a case study of their project.']},
-  {n:'Developer Dashboard', cat:['mfumo'], stack:TOOLS, art:CODE,
+  {n:'Developer Dashboard', img:'picha/code.webp', by:'James Harrison', cat:['mfumo'], stack:TOOLS, art:CODE,
    kind:['Zana kwa developers','Tool for developers'],
    more:['Dashboard inayokusanya zana hizi za developer sehemu moja.','A dashboard that brings these developer tools together in one place.']},
-  {n:'Zana 4 za Code', nEn:'4 Code Tools', reel:true, group:true, cat:[], stack:TOOLS,
+  {n:'Zana 4 za Code', img:'picha/code.webp', by:'James Harrison', nEn:'4 Code Tools', reel:true, group:true, cat:[], stack:TOOLS,
    kind:['Zana kwa developers','Tools for developers'],
    text:['GitHub explorer, portfolio generator, case study builder na dashboard, kwa Node.js na SQLite.','A GitHub explorer, portfolio generator, case study builder and dashboard, in Node.js and SQLite.'],
    more:['Zana nne nilizojenga kwa ajili ya developers: GitHub explorer, portfolio generator, case study builder na dashboard.','Four tools I built for developers: a GitHub explorer, a portfolio generator, a case study builder and a dashboard.'],
    art: CODE}
 ];
+const photo = p => p.art + (p.img ? `<img src="${p.img}" alt="" width="960" height="600" loading="lazy" onload="this.className='on'">` : '');
 const nameOf = p => en && p.nEn || p.full || p.n;
 const work = projects.filter(p => p.reel), list = projects.filter(p => !p.group);
 $('count').textContent = list.length;
@@ -830,7 +921,7 @@ let opener = null, after = null;
 const box = id => bootstrap.Modal.getOrCreateInstance($(id));
 function openProject(p, from){
   const name = nameOf(p); opener = from; after = null;
-  $('pArt').innerHTML = p.img ? `<img src="${p.img}" alt="">` : p.art;
+  $('pArt').innerHTML = photo(p); $('pBy').hidden = !p.by; $('pBy').textContent = p.by ? say('Picha: ','Photo: ') + p.by + ', Unsplash' : '';
   $('pKind').textContent = say(...p.kind); $('pName').textContent = name; $('pText').textContent = say(...p.more); $('pStack').textContent = p.stack;
   $('pAsk').href = wa(say(`Habari Gregory, nimeona "${name}" kwenye website yako. Nataka kitu kama hicho kwa biashara yangu.`, `Hello Gregory, I saw "${name}" on your website. I would like something like it for my business.`));
   $('pDemo').hidden = p.demo === undefined;
@@ -857,7 +948,7 @@ drawRows();
 const STEP = 46, reel = $('reel'), stage = document.querySelector('.stage');
 const stacked = matchMedia('(max-width:991.98px) and (orientation:portrait)');
 $('names').innerHTML = work.map((w,i) => `<li><button type="button" data-i="${i}">${w.n}</button></li>`).join('');
-$('ring').innerHTML = work.map(w => `<div class="cover">${w.img ? `<img src="${w.img}" alt="" loading="lazy">` : w.art}</div>`).join('');
+$('ring').innerHTML = work.map(w => `<div class="cover">${photo(w)}</div>`).join('');
 const covers = [...$('ring').children], labels = [...$('names').children];
 let at = 0, goal = 0, shown = -1, spinning = false;
 function reelText(force){
@@ -967,6 +1058,18 @@ const pick = i => bootstrap.Tab.getOrCreateInstance(tabs[i]).show();
 tabs.forEach((t,i) => t.addEventListener('shown.bs.tab', () => { tab = i; update(); }));
 drawCart(); drawDays(); update();
 
+/* Picha ya duka kwenye demo. Ni picha ile ile ya mradi, kwa hiyo haipakuliwi mara mbili.
+   Namba mbili ni sehemu ya picha inayoonekana: kushoto-kulia (kompyuta), juu-chini (simu). */
+const SPOT = ['22% 62%', '14% 62%', '66% 50%'], fronts = [];
+function shopFront(){
+  if (!fronts[tab]){
+    const d = document.createElement('div'); d.innerHTML = photo(projects.find(p => p.demo === tab));
+    d.querySelector('img').style.objectPosition = SPOT[tab]; $('front').append(d); fronts[tab] = d; d.offsetWidth;
+  }
+  fronts.forEach((d,i) => d.classList.toggle('on', i === tab));
+}
+tabs.forEach(t => t.addEventListener('shown.bs.tab', shopFront)); shopFront();
+
 /* ==================== 6. MAONI YA WATEJA ====================
    Weka maoni ya KWELI tu, na omba ruhusa ya mteja kwanza. Mfano wa mstari mmoja:
    {n:'Jina la mteja', b:'Biashara yake', sw:'Alichosema kwa Kiswahili', en:'What they said, in English'}, */
@@ -980,11 +1083,13 @@ function drawReviews(){
 drawReviews();
 
 /* ==================== 7. MLIMA MBELE YA PICHA ==================== */
-$('ridge').innerHTML = Array.from({length:13}, (_, r) => {
+const ridge = (fill, line) => Array.from({length:13}, (_, r) => {
   const z = .3 + r/12*.7, y0 = 138 + r*5.2;
-  const line = Array.from({length:121}, (_, c) => { const u = c/120; return `${(u*1000).toFixed(1)} ${(y0 - height(.08+u*.92, z)*128 - (1-z)*14*Math.sin(u*9+1)).toFixed(1)}`; }).join('L');
-  return `<path d="M${line}L1000 201L0 201Z" fill="var(--warm)"/><path d="M${line}" fill="none" stroke="var(--warm-ink)" stroke-opacity="${(.75-r*.05).toFixed(2)}" vector-effect="non-scaling-stroke"/>`;
+  const path = Array.from({length:121}, (_, c) => { const u = c/120; return `${(u*1000).toFixed(1)} ${(y0 - height(.08+u*.92, z)*128 - (1-z)*14*Math.sin(u*9+1)).toFixed(1)}`; }).join('L');
+  return `<path d="M${path}L1000 201L0 201Z" fill="var(${fill})"/><path d="M${path}" fill="none" stroke="var(${line})" stroke-opacity="${(.75-r*.05).toFixed(2)}" vector-effect="non-scaling-stroke"/>`;
 }).join('');
+$('ridge').innerHTML = ridge('--warm', '--warm-ink');
+document.querySelector('.near').innerHTML = ridge('--paper', '--ink');   // simu tu
 
 /* ==================== 8. RAMANI YA KASKAZINI ====================
    Pini zimewekwa kwa latitude na longitude halisi. Mistari ni ya urefu wa milima (imechorwa kwa hesabu). */
