@@ -324,12 +324,13 @@ p { color: var(--fg-dim); font-size: 1.05rem; margin-bottom: 1.25rem; }
 .work-card:hover .work-bg { transform: scale(1.04); }
 
 /* Card image backgrounds */
-.luxury-lodge-bg { background-image: url('assets/singita_lodge.jpg'); }
-.safari-bg { background: linear-gradient(135deg, #10241A 0%, #294030 100%); }
-.ngo-bg { background: linear-gradient(135deg, #182232 0%, #384860 100%); }
-.coffee-bg { background: linear-gradient(135deg, #251610 0%, #4D3325 100%); }
-.balloon-bg { background: linear-gradient(135deg, #3A1006 0%, #682E0C 100%); }
-.foundation-bg { background: linear-gradient(135deg, #052640 0%, #0E5254 100%); }
+.soko-bg { background-image: url('soko.webp'); }
+.hoteli-bg { background-image: url('hoteli.webp'); }
+.safari-bg { background-image: url('safari.webp'); }
+.mchele-bg { background-image: url('mchele.webp'); }
+.twiga-bg { background-image: url('twiga.webp'); }
+.puto-bg { background-image: url('puto.webp'); }
+.photo-credit { margin-top: 3rem; font-size: 0.75rem; opacity: 0.6; }
 
 .work-info { padding: 1.5rem 0 0; }
 .work-tag {

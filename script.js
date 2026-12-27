@@ -102,6 +102,8 @@ document.addEventListener('DOMContentLoaded', () => {
             lbClient.textContent = card.dataset.client;
             lbDesc.textContent = card.dataset.desc;
             lbTech.textContent = card.dataset.tech;
+            lbAction.textContent = card.dataset.demo ? 'Try the Demo' : 'Inquire';
+            lbAction.href = card.dataset.demo || 'contact.html';
 
             const bgEl = card.querySelector('.work-bg');
             const cs = getComputedStyle(bgEl);
@@ -183,7 +185,6 @@ document.addEventListener('DOMContentLoaded', () => {
         const nameIn = document.getElementById('clientName');
         const emailIn = document.getElementById('clientEmail');
         const msgIn = document.getElementById('clientMessage');
-        const submitBtn = form.querySelector('.btn-full');
         const modal = document.getElementById('submissionModal');
         const modalTitle = document.getElementById('modalTitle');
         const modalMsg = document.getElementById('modalMessage');
@@ -206,17 +207,14 @@ document.addEventListener('DOMContentLoaded', () => {
             if (!msgIn.value.trim()) { setErr(msgIn); ok = false; } else clrErr(msgIn);
 
             if (ok) {
-                submitBtn.classList.add('loading');
-                submitBtn.disabled = true;
-
-                setTimeout(() => {
-                    submitBtn.classList.remove('loading');
-                    submitBtn.disabled = false;
-                    modalTitle.textContent = 'Sent Successfully';
-                    modalMsg.textContent = `Thank you, ${nameIn.value.trim()}. I'll reach out to ${emailIn.value.trim()} within 24 hours.`;
-                    modal.classList.add('active');
-                    form.reset();
-                }, 1600);
+                // Opens WhatsApp with the visitor's message ready to send
+                const text = `Hello Gregory, my name is ${nameIn.value.trim()} (${emailIn.value.trim()}).\n\n${msgIn.value.trim()}`;
+                const url = `https://wa.me/255634183729?text=${encodeURIComponent(text)}`;
+                if (!window.open(url, '_blank')) { window.location.href = url; return; }
+                modalTitle.textContent = 'Opening WhatsApp';
+                modalMsg.textContent = "Your message is ready in WhatsApp. Press send there and I'll reply.";
+                modal.classList.add('active');
+                form.reset();
             }
         });
 
